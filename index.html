@@ -172,6 +172,7 @@ body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
 .turana .arakm b{color:var(--tc)}.turana .arakm small{color:var(--mute);font-weight:600}
 .ttm1{margin:-6px 0 14px;color:var(--mute);font-weight:600}
 .tsec1{border-radius:18px;padding:18px 20px}.tsec1 .tk1{font-size:18px;font-weight:700;margin-top:0}
+.ayna{display:flex;gap:10px;margin-top:14px;background:#f4f1ff;border:1.5px solid #cfc4f5;border-radius:18px;padding:12px 14px}.ayna .ayik{font-size:22px;line-height:1.2}.ayna p{margin:2px 0 4px;font-size:15px;line-height:1.45;color:#2d2366}.ayna .aylb{font-size:12px;letter-spacing:.05em;color:#5b4bc4}.ayna .btn.link.aytm{color:#5b4bc4;font-weight:700;padding:4px 0;margin:0}
 </style>
 <style>
 :root{color-scheme:light;
@@ -1364,7 +1365,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v5';</script>
+<script>window.SURUM='v6';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2512,7 +2513,7 @@ function evHtml(){
  const gd=t=>{const E=S.entries.filter(e=>e.tarih===t&&pfOk(ePer(e)));return !E.length?'':E.some(e=>e.bilgiler.some(bekler))?'y':'v'};
  const hafta=`<section class="hp hpw" aria-label="Bu hafta"><div class="hdh hh"><b>Bu hafta</b><span>${+pzt.slice(8)}–${+addDays(pzt,6).slice(8)} ${AYLAR[+addDays(pzt,6).slice(5,7)-1]}</span></div><div class="hwk">${[0,1,2,3,4,5,6].map(i=>{const t=addDays(pzt,i),d=gd(t);return `<button class="${t===TODAY?'on':''}" data-gg="${t}" aria-label="${trDate(t)}${d==='v'?', tamamlandı':d==='y'?', yarım kaldı':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${d}"></i></button>`}).join('')}</div><div class="hwf"><p class="hlg"><i class="v"></i>tamamlandı <i class="y"></i>türü eksik</p><button class="btn link" data-gg="">Geçmiş günlerim ›</button></div></section>`;
  const ban=S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:'';if(S.gok)S.gokGor=1;
- return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div>${kutu}${mini}${hafta}</div>
+ return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div>${kutu}${mini}${hafta}${aynaHtml(pzt)}</div>
  <div class="hm-r"><section class="hp hpk"><div class="hdh hb"><b>Bugün yazdıkların${nk?' · '+nk+' kart':''}</b></div>${liste||bos}${nk?baska:''}</section>${yedekUyari()}</div></div>`}
 function ustBar(){
  if(!S.profil.ok||S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk'))return '';
@@ -3831,6 +3832,28 @@ function dqKapat(ok){const r=S.rev,d=r&&r.dsor;if(!d)return;const e=S.entries.fi
  try{dkLog('dusunme',{q:d.q,s:!ok?'gecti':c?'yazdi':'dusundum',...(c&&ok?{c}:{})})}catch(_){}
  r.dsor=null;r.dqtxt='';save()}
 function dqSheet(b){const B=(b.bakis||[]).filter(x=>x.c);if(!B.length)return '';return `<div class="bgil dqil"><h4>Başka bir açıdan</h4>${B.map(x=>`<div class="dqit"><b>${esc(x.q)}</b><p>${esc(x.c)}</p><small>${trDate(x.t,{day:'numeric',month:'long'})} pekiştirmesinde</small></div>`).join('')}</div>`}
+// Deneme sürümü: ayna cümlesi (haftada bir, yalnızca betimler)
+const ayEk=n=>{const D=['','inde','sinde','ünde','ünde','inde','sında','sinde','inde','unda'],O=['ünde','unda','sinde','unda','ında','sinde','ında','inde','inde','ında'];return n%10?D[n%10]:n%100?O[(n%100)/10]:'ünde'};
+function aynaCumle(pzt){const son=addDays(pzt,6),ic=t=>t>=pzt&&t<=son;
+ const E=S.entries.filter(e=>!e.ornek&&pfOk(ePer(e)));
+ const B=E.filter(e=>ic(e.tarih)).flatMap(e=>e.bilgiler);if(B.length<3)return null;
+ const n=B.length,tA=id=>{const t=TEK.find(x=>x.id===id);return t?`“${esc(t.k)}”`:''};
+ const once=new Set(E.filter(e=>e.tarih<pzt).flatMap(e=>e.bilgiler.map(b=>b.tek).filter(Boolean)));
+ const say={};B.forEach(b=>{if(b.tek)say[b.tek]=(say[b.tek]||0)+1});const T=Object.keys(say),nt=T.reduce((a,k)=>a+say[k],0);
+ const bas=`Bu hafta <b>${n} kart</b> yazdın.`;
+ const yeni=E.some(e=>e.tarih<pzt)?T.filter(k=>!once.has(k)):[];
+ if(yeni.length&&tA(yeni[0]))return `${bas} İlk kez ${tA(yeni[0])} yolunu denedin.`;
+ const top=T.sort((a,b)=>say[b]-say[a])[0];
+ if(top&&nt>=3&&say[top]/nt>=.6&&tA(top))return `${bas} <b>${say[top]}</b>’${ayEk(say[top])} ${tA(top)} yolunu kullandın.`;
+ const bag=B.filter(b=>(b.ilgili||[]).length).length;
+ if(bag)return `${bas} <b>${bag}</b> kartını önceki bir kartla bağladın.`;
+ if(T.length>=2)return `${bas} <b>${T.length}</b> farklı yol kullandın.`;
+ const pek=E.reduce((a,e)=>a+e.bilgiler.filter(b=>(PK(e,b).log||[]).some(z=>ic(z.t))).length,0);
+ if(pek)return `${bas} <b>${pek}</b> kartı pekiştirdin.`;
+ return bas}
+function aynaHtml(pzt){if((S.ayna||{}).kapandi===pzt)return '';const c=aynaCumle(pzt);if(!c)return '';
+ if((S.ayna||{}).log!==pzt){S.ayna={...(S.ayna||{}),log:pzt};dkLog('ayna',{s:'gosterildi',c:c.replace(/<[^>]+>/g,'')})}
+ return `<section class="ayna" aria-label="Bu haftan"><span class="ayik" aria-hidden="true">🪞</span><div><b class="aylb">BU HAFTAN</b><p>${c}</p><button class="btn link aytm" data-aynaok="${pzt}">Tamam</button></div></section>`}
 // Deneme sürümü: seçimin nedeni (yeni bir yol ilk kez seçilince, günde en fazla bir kez)
 function ndGoster(t,e,bi){if(!t||S.ndgun===TODAY)return false;return !S.entries.some(e2=>e2.bilgiler.some((b2,i2)=>b2.tek===t.id&&!(e2===e&&i2===bi)))}
 function ndKutu(){return `<div class="ndk"><span class="bgtag">İsteğe bağlı</span><label for="ynd"><b>Bu yolu neden seçtin?</b></label><textarea id="ynd" class="pkyaz" data-ynd="1" rows="2" placeholder="Kendi sözlerinle">${esc(S.yneden||'')}</textarea></div>`}
@@ -4147,6 +4170,7 @@ document.addEventListener('click',e=>{
   if(!r.dqd&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu kart yarın yine gelecek.':`Bu kart ${s2.g||1} gün sonra yine gelecek.`};r.dqtxt=''}}
   (r.dn=r.dn||{})[r.i]=ds.pk;{const n=r.list.length,nx=[...Array(n).keys()].map(k=>(r.i+1+k)%n).find(k=>!r.dn[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim='in-r'}}top()}
  else if(ds.dqok||ds.dqgec){dqKapat(!!ds.dqok);top()}
+ else if(ds.aynaok){S.ayna={...(S.ayna||{}),kapandi:ds.aynaok};dkLog('ayna',{s:'tamam'});save();render()}
  else if(ds.pkgit!=null){if(!pkGit(+ds.pkgit)&&+ds.pkgit>0){const r=S.rev,n=r.list.length,nx=[...Array(n).keys()].find(k=>!(r.dn||{})[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null}}top()}
  else if(ds.tqa){const [id,i]=ds.tqa.split(':'),st=S.tq[id];st.ans=+i;if(+i===TQ[id][st.i%TQ[id].length].a)st.score++}
  else if(ds.tqn){const st=S.tq[ds.tqn];st.i++;st.ans=null}
