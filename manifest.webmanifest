@@ -1,0 +1,25 @@
+{
+  "name": "Öğrenme günlüğüm · Deneme sürümü",
+  "short_name": "Günlük deneme",
+  "description": "Öğrenme günlüğünün yeni fikirlerin denendiği sürümü.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#3552c9",
+  "icons": [
+    {
+      "src": "simge/simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "simge/simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
