@@ -50,6 +50,7 @@
 .bgir{display:block;width:100%;text-align:left;background:#f6f7fb;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.bgir small{display:block;color:var(--muted);font-size:12px}
 .dqk h3{margin:4px 0 10px;font-size:18px;color:#24369a;line-height:1.35}
 .dqit{background:#f6f7fb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px}.dqit p{margin:4px 0}.dqit small{color:var(--muted);font-size:12px}
+.ndk{background:#f3f5ff;border:2px solid #3552c9;border-radius:14px;padding:10px 12px;margin:10px 0}.ndk label{display:block;margin:4px 0 6px;color:#24369a;font-size:15.5px}.ndk textarea{width:100%;box-sizing:border-box}
 /* Deneme sürümü işareti */
 body:after{content:'Deneme sürümü';position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:5;background:#fff4e5;color:#8f4700;border:1.5px solid #f0b27a;border-radius:999px;padding:2px 12px;font:600 12px/1.6 Lexend,system-ui,sans-serif;pointer-events:none;opacity:.92}
 @media (min-width:900px){body:after{bottom:14px}}
@@ -1363,7 +1364,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v4';</script>
+<script>window.SURUM='v5';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2090,7 +2091,7 @@ function p2(){
     <div class="dkbag"><span>Bunu en iyi <em>…</em></span><button class="qbtn" data-yp="yontem" aria-label="Yardım: teknikler" title="Yardım">?</button></div>
     <div class="dkops">${Y.map((x,j)=>j>=Y0.length&&!acik?'':op(x,j)).join('')}</div>
    </div>
-   ${oku}
+   ${oku}${t&&ndGoster(t,e,bi)?ndKutu():''}
    ${YD.length&&!acik?`<button class="btn dkdg3 ymore" data-ymore aria-expanded="false">Başka bir teknik seç (${YD.length} teknik daha) ›</button>`:''}
   </div></div>
   ${A.length>1?`<p class="dkk"><button class="btn link" data-ykart>Başka bir kartla çalış ›</button></p>`:''}`;
@@ -2478,7 +2479,7 @@ function kacSheet(){const [e,b,bi]=kacGet(),be=bekler(b),c=be?'var(--warn)':TURR
  <p class="ksm">${esc(b.ders||'')}${x.konu?' · '+esc(x.konu):''} · ${trDate(e.tarih,{day:'numeric',month:'long'})}</p>
  <div class="kyol">${yol.map(([n,o])=>`<span class="${o===1?'ok':o===2?'due':''}">${o===1?'✓ ':''}${n}</span>`).join('')}</div>
  ${ana}
-${dqSheet(b)}${bgSheet(key)}
+${ndSheet(b)}${dqSheet(b)}${bgSheet(key)}
  <button class="btn ghost kduz" data-edit="${key}">Düzenle</button>
  <p class="kdn">Metni düzeltmek, türünü ya da tekniğini değiştirmek, kartı silmek için.</p>
  ${cev||gec?`<details class="kdet"><summary>${cev&&gec?'Cevaplarım ve pekiştirmelerim':cev?'Cevaplarım':'Pekiştirmelerim'}</summary><dl class="kd">${cev?`<dt>${esc(t.k)}</dt><dd>${urunDetay(b)}</dd>`:''}${gec?`<dt>Pekiştirmelerim</dt><dd>${pkLog(e,b)}</dd>`:''}</dl></details>`:''}</div>`}
@@ -3830,6 +3831,10 @@ function dqKapat(ok){const r=S.rev,d=r&&r.dsor;if(!d)return;const e=S.entries.fi
  try{dkLog('dusunme',{q:d.q,s:!ok?'gecti':c?'yazdi':'dusundum',...(c&&ok?{c}:{})})}catch(_){}
  r.dsor=null;r.dqtxt='';save()}
 function dqSheet(b){const B=(b.bakis||[]).filter(x=>x.c);if(!B.length)return '';return `<div class="bgil dqil"><h4>Başka bir açıdan</h4>${B.map(x=>`<div class="dqit"><b>${esc(x.q)}</b><p>${esc(x.c)}</p><small>${trDate(x.t,{day:'numeric',month:'long'})} pekiştirmesinde</small></div>`).join('')}</div>`}
+// Deneme sürümü: seçimin nedeni (yeni bir yol ilk kez seçilince, günde en fazla bir kez)
+function ndGoster(t,e,bi){if(!t||S.ndgun===TODAY)return false;return !S.entries.some(e2=>e2.bilgiler.some((b2,i2)=>b2.tek===t.id&&!(e2===e&&i2===bi)))}
+function ndKutu(){return `<div class="ndk"><span class="bgtag">İsteğe bağlı</span><label for="ynd"><b>Bu yolu neden seçtin?</b></label><textarea id="ynd" class="pkyaz" data-ynd="1" rows="2" placeholder="Kendi sözlerinle">${esc(S.yneden||'')}</textarea></div>`}
+function ndSheet(b){const n=b.neden;if(!n||!n.c)return '';const t=T(n.tek);return `<div class="bgil dqil"><h4>Neden bu yol?</h4><div class="dqit">${t?`<b>${esc(t.k)}</b>`:''}<p>${esc(n.c)}</p><small>${trDate(n.t,{day:'numeric',month:'long'})}</small></div></div>`}
 // Claude içinde Claude'un indirme özelliği; dışarıda tarayıcının kendi indirmesi
 const tarayiciDL={save:async({filename,data})=>{const tip=/\.xlsx$/i.test(filename)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.json$/i.test(filename)?'application/json':'text/html;charset=utf-8';
  const u=URL.createObjectURL(new Blob([data],{type:tip}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
@@ -4082,7 +4087,7 @@ document.addEventListener('click',e=>{
  else if('ymore' in ds){S.ymore=ds.ymore!=='0';if(!S.ymore&&S.ydk>=3)S.ydk=-1}
  else if(ds.tgeri){const [eid,bi]=ds.tgeri.split('|');S.tfaz='kart';S.tanim='in-l';S.tdk=Math.max(0,dkList().findIndex(([e2,,b2])=>e2.id===eid&&b2===+bi));top()}
  else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}if(ds.tfaz==='yontem'&&S.tfaz==='kart'){S.ydk=-1;S.yzor=null;S.ykart=0}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
- else if(ds.ycal){S.ymore=0;const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){const ayni=b.tek===tid&&b.urun&&Object.keys(b.urun).length;b.tek=tid;if(!ayni){b.urun={};if(tid==='acimlayici')b.urun.soru='Neden '}if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
+ else if(ds.ycal){S.ymore=0;const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){if(ndGoster(t,e,+bi)){const c=(S.yneden||'').trim();if(c)b.neden={t:TODAY,tek:tid,c};S.ndgun=TODAY;try{dkLog('neden',{tek:tid,s:c?'yazdi':'bos',...(c?{c}:{})})}catch(_){}}S.yneden='';const ayni=b.tek===tid&&b.urun&&Object.keys(b.urun).length;b.tek=tid;if(!ayni){b.urun={};if(tid==='acimlayici')b.urun.soru='Neden '}if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;setTimeout(()=>{const o=document.querySelector('.dkoku');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'})},60);if(0){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
@@ -4198,6 +4203,7 @@ document.addEventListener('input',e=>{
  else if((ds.ean||ds.eao)&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders),a=dx&&dx.akis&&dx.akis[+(ds.ean||ds.eao)];if(a)a[ds.ean?'not':'ogr']=x.value;save();return}
  else if(ds.eh&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders);if(dx){(dx.hedef=dx.hedef||{})[ds.eh]=x.value;const pv=document.querySelector('.ehprev');if(pv){const cm=hCumle(dx.hedef);pv.innerHTML=cm?`<span>Hedefim:</span> <b>${esc(cm)}</b>`:'<span>Üç kutuyu doldurunca hedef cümlen burada oluşur.</span>'}}save();return}
  else if(ds.ee&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders);if(dx)dx[ds.ee]=x.value;save();return}
+ else if(ds.ynd){S.yneden=x.value;return}
  else if(ds.dqt&&S.rev){S.rev.dqtxt=x.value;return}
  else if(ds.py&&S.rev&&S.rev.y){S.rev.y[ds.py]=x.value;const bt=document.querySelector('[data-padim="2"]');if(bt&&S.rev.akt)bt.disabled=!pkHazir(S.rev.akt,S.rev.y);save();return}
  else if(ds.pf&&x.tagName==='INPUT'){S.profil[ds.pf]=x.value;S.pfok=0;const k=$('#kim');if(k)k.innerHTML=kimHtml();save();return}
