@@ -48,6 +48,8 @@
 .bgok{margin:0 0 12px;color:var(--ok);font-weight:600}
 .bgil{margin:12px 0 0;text-align:left}.bgil h4{margin:0 0 6px;font-size:14px}
 .bgir{display:block;width:100%;text-align:left;background:#f6f7fb;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.bgir small{display:block;color:var(--muted);font-size:12px}
+.dqk h3{margin:4px 0 10px;font-size:18px;color:#24369a;line-height:1.35}
+.dqit{background:#f6f7fb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px}.dqit p{margin:4px 0}.dqit small{color:var(--muted);font-size:12px}
 /* Deneme sürümü işareti */
 body:after{content:'Deneme sürümü';position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:900;background:#fff4e5;color:#8f4700;border:1.5px solid #f0b27a;border-radius:999px;padding:2px 12px;font:600 12px/1.6 Lexend,system-ui,sans-serif;pointer-events:none;opacity:.92}
 @media (min-width:900px){body:after{bottom:14px}}
@@ -1361,7 +1363,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v2';</script>
+<script>window.SURUM='v3';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2476,7 +2478,7 @@ function kacSheet(){const [e,b,bi]=kacGet(),be=bekler(b),c=be?'var(--warn)':TURR
  <p class="ksm">${esc(b.ders||'')}${x.konu?' · '+esc(x.konu):''} · ${trDate(e.tarih,{day:'numeric',month:'long'})}</p>
  <div class="kyol">${yol.map(([n,o])=>`<span class="${o===1?'ok':o===2?'due':''}">${o===1?'✓ ':''}${n}</span>`).join('')}</div>
  ${ana}
-${bgSheet(key)}
+${dqSheet(b)}${bgSheet(key)}
  <button class="btn ghost kduz" data-edit="${key}">Düzenle</button>
  <p class="kdn">Metni düzeltmek, türünü ya da tekniğini değiştirmek, kartı silmek için.</p>
  ${cev||gec?`<details class="kdet"><summary>${cev&&gec?'Cevaplarım ve pekiştirmelerim':cev?'Cevaplarım':'Pekiştirmelerim'}</summary><dl class="kd">${cev?`<dt>${esc(t.k)}</dt><dd>${urunDetay(b)}</dd>`:''}${gec?`<dt>Pekiştirmelerim</dt><dd>${pkLog(e,b)}</dd>`:''}</dl></details>`:''}</div>`}
@@ -2769,6 +2771,7 @@ function pkNok(r){const dn=r.dn||{},k=r.list.filter((_,j)=>!dn[j]).length;return
 function pkGit(d){const r=S.rev;if(!r||!r.list||r.bitti)return false;const j=r.i+d;if(j<0||j>=r.list.length)return false;r.i=j;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim=d>0?'in-r':'in-l';return true}
 function tekrar(){
  const r=S.rev;
+ if(r.dsor)return dqView(r);
  if(r.bitti){const oz=r.ozet||[],say=k=>oz.filter(z=>z[1]===k).length;
   return gorev({bar:pkNok(r),govde:tamamHtml('Pekiştirme bitti',[[`${oz.length} kartı pekiştirdin.`,'✓',''],...(say('iyi')?[[`${say('iyi')} kartı hatırladın; daha geç gelecekler.`,'✓','']]:[]),...(say('biraz')+say('zor')?[[`${say('biraz')+say('zor')} kart yakında yeniden gelecek.`,'…','wait']]:[])])+`<div class="pksum">${oz.map(([ad,rr,nx,lv])=>`<div><b>${esc(ad)}</b><span>${PKR[rr]}</span>${pkBar({lvl:lv})}<span class="note">sonraki: ${trDate(nx,{day:'numeric',month:'long'})}</span></div>`).join('')}</div>`,ana:'<button class="btn" data-rvback>Günlüğe dön</button>'})}
  const [eid,bix]=r.list[r.i],e=S.entries.find(z=>z.id===eid),b=e.bilgiler[bix],t=T(b.tek),p=PK(e,b);
@@ -3810,6 +3813,23 @@ function bgHtml(L){if(S.bgok)return `<p class="bgok">✓ ${S.bgok}</p>`;const ke
  <div class="bgbt"><button class="btn ghost" data-bggec="${key}">Geç</button><button class="btn" data-bgbag="${key}" ${sec?'':'disabled'}>Bağla</button></div></div>`}
 document.addEventListener('click',ev=>{if(S&&S.bgok&&ev.target.closest&&ev.target.closest('[data-tab],[data-yenders],[data-part],[data-gg]'))S.bgok=''},true);
 function bgSheet(key){const I=bgIlgili(key);if(!I.length)return '';return `<div class="bgil"><h4>İlgili kartlar</h4>${I.map(k=>{const [e,b]=bgBul(k);return `<button class="bgir" data-kac="${k}">${esc(b.text)}<small>${esc(b.ders||'')} · ${bgNe(e)}</small></button>`}).join('')}</div>`}
+// Deneme sürümü: pekiştirmeden sonra tek düşünme sorusu
+const DQK={kavram:['Bu bilgi olmasaydı ne değişirdi?','Bu bilgi günlük hayatında neye benziyor?','Buna benzeyen ama aynı olmayan bir şey ne?','Bunu bilmek ne işine yarar?'],
+ kural:['Bu kural ne zaman işe yaramaz?','Bu kuralı bilmeseydin bu işi nasıl yapardın?','Bu kuralı günlük hayatında nerede kullanırsın?'],
+ sorun:['Bu sorunu başka bir yolla nasıl çözerdin?','Bu çözüm hangi durumda işe yaramazdı?'],
+ tutum:['Başkaları bu konuda ne düşünür?','Bunun kolay ve zor yanı ne?']};
+function dqSec(b){const L=DQK[b.tur];if(!L)return '';let n=0;S.entries.forEach(e=>e.bilgiler.forEach(x=>{n+=(x.bakis||[]).length}));n+=(S.dqsay||0);return L[n%L.length]}
+function dqView(r){const d=r.dsor,e=S.entries.find(z=>z.id===d.eid),b=e&&e.bilgiler[d.bi];if(!b){r.dsor=null;return ''}
+ return gorev({bar:'',baslik:'',govde:`<div class="okbanner" style="margin:0 0 14px">✓ <b>Kaydedildi.</b> ${esc(d.ne)}</div>
+ <div class="dqk"><span class="bgtag">İsteğe bağlı · Başka bir açıdan</span>
+ <div class="dkbilgi pkkart" style="--tc:${TURRENK[b.tur]||'#c3cadb'};margin:6px 0 10px"><div class="dkmeta">Senin kartın · <b style="color:${TURRENK[b.tur]}">${TURTAKMA[b.tur]||''}</b></div><p class="dktx">${esc(b.text)}</p></div>
+ <h3>${esc(d.q)}</h3><textarea class="pkyaz" data-dqt="1" rows="3" placeholder="Bir cümle yazabilirsin" aria-label="Düşüncem">${esc(r.dqtxt||'')}</textarea></div>`,
+ geri:'<button class="btn ghost" data-dqgec="1">Geç</button>',ana:'<button class="btn" data-dqok="1">Düşündüm ›</button>'})}
+function dqKapat(ok){const r=S.rev,d=r&&r.dsor;if(!d)return;const e=S.entries.find(z=>z.id===d.eid),b=e&&e.bilgiler[d.bi],c=(r.dqtxt||'').trim();
+ if(ok&&b&&c)(b.bakis=b.bakis||[]).push({t:TODAY,q:d.q,c});else S.dqsay=(S.dqsay||0)+1;
+ try{dkLog('dusunme',{q:d.q,s:!ok?'gecti':c?'yazdi':'dusundum',...(c&&ok?{c}:{})})}catch(_){}
+ r.dsor=null;r.dqtxt='';save()}
+function dqSheet(b){const B=(b.bakis||[]).filter(x=>x.c);if(!B.length)return '';return `<div class="bgil dqil"><h4>Başka bir açıdan</h4>${B.map(x=>`<div class="dqit"><b>${esc(x.q)}</b><p>${esc(x.c)}</p><small>${trDate(x.t,{day:'numeric',month:'long'})} pekiştirmesinde</small></div>`).join('')}</div>`}
 // Claude içinde Claude'un indirme özelliği; dışarıda tarayıcının kendi indirmesi
 const tarayiciDL={save:async({filename,data})=>{const tip=/\.xlsx$/i.test(filename)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.json$/i.test(filename)?'application/json':'text/html;charset=utf-8';
  const u=URL.createObjectURL(new Blob([data],{type:tip}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
@@ -4119,7 +4139,9 @@ document.addEventListener('click',e=>{
    if(a.k==='kuraltam'&&(y.yeni||'').trim()&&!String(bb.urun.yeni||'').trim())bb.urun.yeni=y.yeni.trim();
    if(derinEksik(bb).length&&p.lvl>4)p.lvl=4}
   (r.ozet=r.ozet||[]).push([bb.ad||adOner(bb.text),ds.pk,p.next,p.lvl]);
+  if(!r.dqd&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu kart yarın yine gelecek.':`Bu kart ${s2.g||1} gün sonra yine gelecek.`};r.dqtxt=''}}
   (r.dn=r.dn||{})[r.i]=ds.pk;{const n=r.list.length,nx=[...Array(n).keys()].map(k=>(r.i+1+k)%n).find(k=>!r.dn[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim='in-r'}}top()}
+ else if(ds.dqok||ds.dqgec){dqKapat(!!ds.dqok);top()}
  else if(ds.pkgit!=null){if(!pkGit(+ds.pkgit)&&+ds.pkgit>0){const r=S.rev,n=r.list.length,nx=[...Array(n).keys()].find(k=>!(r.dn||{})[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null}}top()}
  else if(ds.tqa){const [id,i]=ds.tqa.split(':'),st=S.tq[id];st.ans=+i;if(+i===TQ[id][st.i%TQ[id].length].a)st.score++}
  else if(ds.tqn){const st=S.tq[ds.tqn];st.i++;st.ans=null}
@@ -4176,6 +4198,7 @@ document.addEventListener('input',e=>{
  else if((ds.ean||ds.eao)&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders),a=dx&&dx.akis&&dx.akis[+(ds.ean||ds.eao)];if(a)a[ds.ean?'not':'ogr']=x.value;save();return}
  else if(ds.eh&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders);if(dx){(dx.hedef=dx.hedef||{})[ds.eh]=x.value;const pv=document.querySelector('.ehprev');if(pv){const cm=hCumle(dx.hedef);pv.innerHTML=cm?`<span>Hedefim:</span> <b>${esc(cm)}</b>`:'<span>Üç kutuyu doldurunca hedef cümlen burada oluşur.</span>'}}save();return}
  else if(ds.ee&&S.edit){const e=editEntry(),k=editCard(),dx=e&&k&&e.dersler.find(z=>z.ders===k.ders);if(dx)dx[ds.ee]=x.value;save();return}
+ else if(ds.dqt&&S.rev){S.rev.dqtxt=x.value;return}
  else if(ds.py&&S.rev&&S.rev.y){S.rev.y[ds.py]=x.value;const bt=document.querySelector('[data-padim="2"]');if(bt&&S.rev.akt)bt.disabled=!pkHazir(S.rev.akt,S.rev.y);save();return}
  else if(ds.pf&&x.tagName==='INPUT'){S.profil[ds.pf]=x.value;S.pfok=0;const k=$('#kim');if(k)k.innerHTML=kimHtml();save();return}
  else if(ds.ys){S.ydr=S.ydr||{wk:S.ywk||haftaBasi(TODAY)};S.ydr[ds.ys]=x.value;save();return}
