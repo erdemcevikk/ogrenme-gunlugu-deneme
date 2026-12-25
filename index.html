@@ -173,6 +173,7 @@ body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
 .ttm1{margin:-6px 0 14px;color:var(--mute);font-weight:600}
 .tsec1{border-radius:18px;padding:18px 20px}.tsec1 .tk1{font-size:18px;font-weight:700;margin-top:0}
 .ayna{display:flex;gap:10px;margin-top:14px;background:#f4f1ff;border:1.5px solid #cfc4f5;border-radius:18px;padding:12px 14px}.ayna .ayik{font-size:22px;line-height:1.2}.ayna p{margin:2px 0 4px;font-size:15px;line-height:1.45;color:#2d2366}.ayna .aylb{font-size:12px;letter-spacing:.05em;color:#5b4bc4}.ayna .btn.link.aytm{color:#5b4bc4;font-weight:700;padding:4px 0;margin:0}
+.bglnk{display:flex;flex-direction:column;gap:5px;margin:10px 0 6px}.bgnd{border:2px solid #3552c9;border-radius:12px;padding:8px 10px;text-align:center;font-weight:700;color:#24369a;background:#fff}.bgar{display:flex;align-items:center;justify-content:center;gap:8px;color:#4d5566}.bgw{border:1.5px dashed #9aa6c4;border-radius:10px;padding:7px 10px;font:inherit;font-weight:600;text-align:center;width:min(240px,70%);background:#fbfcff}.bgch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.bgch button{border:1.5px solid #d5dbe8;border-radius:999px;padding:6px 12px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.bgch button.on{border-color:#3552c9;background:#eef2ff;color:#24369a;font-weight:700}.bgnot{font-size:13px;color:#4d5566;margin:4px 0 8px}.bgcm{display:block;font-weight:700}.bgcm i{font-style:normal;color:#0e7a55}
 </style>
 <style>
 :root{color-scheme:light;
@@ -1365,7 +1366,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v6';</script>
+<script>window.SURUM='v7';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -3812,9 +3813,16 @@ function bgKart(L){S.bgsor=S.bgsor||{};const C=[];if(S.dkyap&&S.dkc)C.push(S.dkc
 function bgHtml(L){if(S.bgok)return `<p class="bgok">✓ ${S.bgok}</p>`;const key=bgKart(L);if(!key)return '';const [e,b]=bgBul(key),A=bgAday(key),sec=S.bgsec&&A.some(x=>x.key===S.bgsec)?S.bgsec:'';
  return `<div class="bgq"><span class="bgtag">İsteğe bağlı</span><h3>Bu kart önceki hangi kartınla ilgili?</h3><div class="bgk">${esc(b.text)}</div>
  <div role="radiogroup" aria-label="İlgili kart">${A.map(x=>`<button class="bgc ${sec===x.key?'on':''}" role="radio" aria-checked="${sec===x.key}" data-bgsec="${x.key}"><span class="dkrad" aria-hidden="true"></span><span>${esc(x.b.text)}<small>${esc(x.b.ders||'')} · ${bgNe(x.e)}</small></span></button>`).join('')}</div>
+ ${sec?bgBag(b,bgBul(sec)[1]):''}
  <div class="bgbt"><button class="btn ghost" data-bggec="${key}">Geç</button><button class="btn" data-bgbag="${key}" ${sec?'':'disabled'}>Bağla</button></div></div>`}
 document.addEventListener('click',ev=>{if(S&&S.bgok&&ev.target.closest&&ev.target.closest('[data-tab],[data-yenders],[data-part],[data-gg]'))S.bgok=''},true);
-function bgSheet(key){const I=bgIlgili(key);if(!I.length)return '';return `<div class="bgil"><h4>İlgili kartlar</h4>${I.map(k=>{const [e,b]=bgBul(k);return `<button class="bgir" data-kac="${k}">${esc(b.text)}<small>${esc(b.ders||'')} · ${bgNe(e)}</small></button>`}).join('')}</div>`}
+const BGW=['bir parçasıdır','bir örneğidir','neden olur','benzer','tersidir'],bgAd=b=>esc(b.ad||adOner(b.text));
+function bgBag(b,o){const w=S.bgw||'';return `<div class="bglnk"><div class="bgnd">${bgAd(b)}</div><div class="bgar"><span aria-hidden="true">↓</span><input class="bgw" data-bgw="1" value="${esc(w)}" placeholder="bağlantı sözcüğü" aria-label="Bağlantı sözcüğü" maxlength="40"></div><div class="bgnd">${bgAd(o)}</div></div>
+ <div class="bgch">${BGW.map(x=>`<button class="${w===x?'on':''}" data-bgch="${x}">${x}</button>`).join('')}</div><p class="bgnot">Bir sözcük seç ya da kendin yaz. Sözcüksüz de bağlayabilirsin.</p>`}
+document.addEventListener('input',ev=>{if(ev.target.dataset&&ev.target.dataset.bgw!=null){S.bgw=ev.target.value;document.querySelectorAll('[data-bgch]').forEach(x=>x.classList.toggle('on',x.dataset.bgch===S.bgw))}});
+function bgCumle(key,k){const A=bgBul(key),B=bgBul(k);if(!A||!B)return '';const wa=(A[1].bsoz||{})[k],wb=(B[1].bsoz||{})[key];
+ if(wa)return `${bgAd(A[1])} → <i>${esc(wa)}</i> → ${bgAd(B[1])}`;if(wb)return `${bgAd(B[1])} → <i>${esc(wb)}</i> → ${bgAd(A[1])}`;return ''}
+function bgSheet(key){const I=bgIlgili(key);if(!I.length)return '';return `<div class="bgil"><h4>İlgili kartlar</h4>${I.map(k=>{const [e,b]=bgBul(k);const c=bgCumle(key,k);return `<button class="bgir" data-kac="${k}">${c?`<span class="bgcm">${c}</span>`:esc(b.text)}<small>${esc(b.ders||'')} · ${bgNe(e)}</small></button>`}).join('')}</div>`}
 // Deneme sürümü: pekiştirmeden sonra tek düşünme sorusu
 const DQK={kavram:['Bu bilgi olmasaydı ne değişirdi?','Bu bilgi günlük hayatında neye benziyor?','Buna benzeyen ama aynı olmayan bir şey ne?','Bunu bilmek ne işine yarar?'],
  kural:['Bu kural ne zaman işe yaramaz?','Bu kuralı bilmeseydin bu işi nasıl yapardın?','Bu kuralı günlük hayatında nerede kullanırsın?'],
@@ -4123,9 +4131,10 @@ document.addEventListener('click',e=>{
  else if('sonyol' in ds){const k=K(),s2=S.sonTek[k.tur];if(s2.gorev)k.gorev=s2.gorev;k.tek=s2.tek;k.urun={};S.dopen=false;if(s2.tek==='acimlayici')k.urun.soru='Neden '}
  else if(ds.tek){const k=K();k.tek=ds.tek;k.urun={};S.dopen=false;if(ds.tek==='acimlayici')k.urun.soru='Neden ';if(ds.tek==='anahtar'&&/“([^”]+)”/.test(k.text))k.urun.yeni=RegExp.$1}
  else if(ds.bkyol){const k=dkcCard();if(k){const al=bkAlt(k);k.tek=ds.bkyol;k.urun=al&&al.hedef===ds.bkyol&&al.tasi?JSON.parse(JSON.stringify(al.tasi)):{};save();render()}}
- else if(ds.bgsec){S.bgsec=ds.bgsec;render()}
- else if(ds.bggec){(S.bgsor=S.bgsor||{})[ds.bggec]=1;S.bgsec='';render()}
- else if(ds.bgbag){const r=bgBul(ds.bgbag);if(r&&S.bgsec){const b=r[1];b.ilgili=[...new Set([...(b.ilgili||[]),S.bgsec])];(S.bgsor=S.bgsor||{})[ds.bgbag]=1;const o=bgBul(S.bgsec);S.bgok='Bağlandı: “'+(o?o[1].ad||adOner(o[1].text):'')+'”. Kartın ayrıntısında “İlgili kartlar” başlığında görürsün.';S.bgsec='';save();render()}}
+ else if(ds.bgsec){if(S.bgsec!==ds.bgsec)S.bgw='';S.bgsec=ds.bgsec;render()}
+ else if(ds.bgch){S.bgw=S.bgw===ds.bgch?'':ds.bgch;render()}
+ else if(ds.bggec){(S.bgsor=S.bgsor||{})[ds.bggec]=1;S.bgsec='';S.bgw='';render()}
+ else if(ds.bgbag){const r=bgBul(ds.bgbag);if(r&&S.bgsec){const b=r[1];b.ilgili=[...new Set([...(b.ilgili||[]),S.bgsec])];{const w=(S.bgw||'').trim();if(w)(b.bsoz=b.bsoz||{})[S.bgsec]=w;dkLog('baglanti',{s:!w?'sozcuksuz':BGW.includes(w)?'hazir':'kendi',w})}(S.bgsor=S.bgsor||{})[ds.bgbag]=1;const o=bgBul(S.bgsec);S.bgok='Bağlandı: “'+(o?o[1].ad||adOner(o[1].text):'')+'”. Kartın ayrıntısında “İlgili kartlar” başlığında görürsün.';S.bgsec='';S.bgw='';save();render()}}
  else if('bitir' in ds){const k=K(),u=k.urun;let eks=[];
   if(k.tek==='ktablo')eks=[['tanim','tanım'],['ornek1','bir örnek'],['olmayan','örnek olmayan bir şey']].filter(([f])=>!(u[f]||'').trim()).map(x=>x[1]);
   if(k.tek==='kcumle')eks=[['eger','“Eğer…” kısmı'],['sonra','“…o zaman” kısmı'],['neden','nedeni']].filter(([f])=>!(u[f]||'').trim()).map(x=>x[1]);

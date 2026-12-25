@@ -2,7 +2,7 @@
 // Sayfa önce internetten istenir (güncel sürüm gelsin); internet yoksa ya da site
 // yanıt vermiyorsa son kaydedilen kopya açılır. Öğrencinin kayıtları burada değil,
 // tarayıcının kendi belleğindedir; bu dosya onlara dokunmaz.
-const CACHE='og-deneme-v6';
+const CACHE='og-deneme-v7';
 const DOSYALAR=['./','./index.html','./manifest.webmanifest','./simge/simge-192.png','./simge/simge-512.png','./simge/simge-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(DOSYALAR)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('og-deneme-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
