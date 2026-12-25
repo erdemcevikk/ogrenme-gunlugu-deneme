@@ -173,7 +173,7 @@ body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
 .ttm1{margin:-6px 0 14px;color:var(--mute);font-weight:600}
 .tsec1{border-radius:18px;padding:18px 20px}.tsec1 .tk1{font-size:18px;font-weight:700;margin-top:0}
 .ayna{display:flex;gap:10px;margin-top:14px;background:#f4f1ff;border:1.5px solid #cfc4f5;border-radius:18px;padding:12px 14px}.ayna .ayik{font-size:22px;line-height:1.2}.ayna p{margin:2px 0 4px;font-size:15px;line-height:1.45;color:#2d2366}.ayna .aylb{font-size:12px;letter-spacing:.05em;color:#5b4bc4}.ayna .btn.link.aytm{color:#5b4bc4;font-weight:700;padding:4px 0;margin:0}
-.bglnk{display:flex;flex-direction:column;gap:5px;margin:10px 0 6px}.bgnd{border:2px solid #3552c9;border-radius:12px;padding:8px 10px;text-align:center;font-weight:700;color:#24369a;background:#fff}.bgar{display:flex;align-items:center;justify-content:center;gap:8px;color:#4d5566}.bgw{border:1.5px dashed #9aa6c4;border-radius:10px;padding:7px 10px;font:inherit;font-weight:600;text-align:center;width:min(240px,70%);background:#fbfcff}.bgch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.bgch button{border:1.5px solid #d5dbe8;border-radius:999px;padding:6px 12px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.bgch button.on{border-color:#3552c9;background:#eef2ff;color:#24369a;font-weight:700}.bgnot{font-size:13px;color:#4d5566;margin:4px 0 8px}.bgcm{display:block;font-weight:700}.bgcm i{font-style:normal;color:#0e7a55}
+.bglnk{display:flex;flex-direction:column;gap:5px;margin:10px 0 6px}.bgnd{border:2px solid #3552c9;border-radius:12px;padding:8px 10px;text-align:center;font-weight:700;color:#24369a;background:#fff}.bgar{display:flex;align-items:center;justify-content:center;gap:8px;color:#4d5566}.bgw{color:#1b1f2a;border:1.5px dashed #9aa6c4;border-radius:10px;padding:7px 10px;font:inherit;font-weight:600;text-align:center;width:min(240px,70%);background:#fbfcff}.bgch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.bgch button{border:1.5px solid #d5dbe8;border-radius:999px;padding:6px 12px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.bgch button.on{border-color:#3552c9;background:#eef2ff;color:#24369a;font-weight:700}.bgnot{font-size:13px;color:#4d5566;margin:4px 0 8px}.bgcm{display:block;font-weight:700}.bgcm i{font-style:normal;color:#0e7a55}
 </style>
 <style>
 :root{color-scheme:light;
@@ -1366,7 +1366,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v7';</script>
+<script>window.SURUM='v8';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -3816,7 +3816,7 @@ function bgHtml(L){if(S.bgok)return `<p class="bgok">✓ ${S.bgok}</p>`;const ke
  ${sec?bgBag(b,bgBul(sec)[1]):''}
  <div class="bgbt"><button class="btn ghost" data-bggec="${key}">Geç</button><button class="btn" data-bgbag="${key}" ${sec?'':'disabled'}>Bağla</button></div></div>`}
 document.addEventListener('click',ev=>{if(S&&S.bgok&&ev.target.closest&&ev.target.closest('[data-tab],[data-yenders],[data-part],[data-gg]'))S.bgok=''},true);
-const BGW=['bir parçasıdır','bir örneğidir','neden olur','benzer','tersidir'],bgAd=b=>esc(b.ad||adOner(b.text));
+const BGW=['bir parçasıdır','bir örneğidir','neden olur','benzer','tersidir'],bgAd=b=>{const t=(b.text||'').trim().replace(/[.!?]+$/,'');return esc(t&&t.length<=60?t:(b.ad||adOner(b.text)))};
 function bgBag(b,o){const w=S.bgw||'';return `<div class="bglnk"><div class="bgnd">${bgAd(b)}</div><div class="bgar"><span aria-hidden="true">↓</span><input class="bgw" data-bgw="1" value="${esc(w)}" placeholder="bağlantı sözcüğü" aria-label="Bağlantı sözcüğü" maxlength="40"></div><div class="bgnd">${bgAd(o)}</div></div>
  <div class="bgch">${BGW.map(x=>`<button class="${w===x?'on':''}" data-bgch="${x}">${x}</button>`).join('')}</div><p class="bgnot">Bir sözcük seç ya da kendin yaz. Sözcüksüz de bağlayabilirsin.</p>`}
 document.addEventListener('input',ev=>{if(ev.target.dataset&&ev.target.dataset.bgw!=null){S.bgw=ev.target.value;document.querySelectorAll('[data-bgch]').forEach(x=>x.classList.toggle('on',x.dataset.bgch===S.bgw))}});
