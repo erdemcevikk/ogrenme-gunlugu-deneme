@@ -113,7 +113,8 @@ body.t-yeni #ustik{display:none}
 .yalt{margin-top:18px;text-align:center}.ylink{font-size:15.5px}
 
 /* Sürüm 2: Türünü seç */
-.dkkay{margin:0 0 12px;color:var(--ok);font-weight:600;font-size:15px}
+.dkkay{margin:0 0 12px;background:#f1faf6;border:1.5px solid #9fd6bf;border-radius:14px;padding:11px 13px}.dkkay b{display:block;color:var(--ok);font-size:16px;margin-bottom:3px}.dkkay span{font-size:14.5px;color:var(--ink,#1b1f2a)}
+.ymi.alt{margin-left:34px}.ymi.alt .no{background:#7d8fd6;font-size:12px}.ymi.alt.gh .no{background:#cdd5f3}.yrw{display:flex;gap:14px;flex-wrap:wrap}.yq1{font-weight:700;font-size:17px;margin:4px 0 8px}.yhd{margin-top:10px}
 .dkflat{border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important}
 .dkq3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.dkq3 h2{font-size:20px;margin:0}
 .dkops{display:flex;flex-direction:column;gap:10px}
@@ -1371,7 +1372,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v9';</script>
+<script>window.SURUM='v10';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1956,39 +1957,41 @@ function p1(orn=''){
  const govde=`<p class="ychip">${esc(x.ders)} · ders ${i+1} / ${N}</p>
   <div class="ykonu"><label for="konu${i}">KONU</label><input type="text" id="konu${i}" data-df="${i}:konu" value="${esc(x.konu)}" placeholder="İstersen konunun adını yaz"></div>
   ${x.foto?fKutu(x,i):''}
+  <p class="yq1" id="yq1" ${x.kartlar.length?'hidden':''}>${esc(x.ders)} dersinden aklında kalan ilk şey ne?</p>
   <div class="ylist" id="yl${i}">${ymItems(i)}</div>
-  <button class="btn link yyeni" data-ymyeni="${i}">+ Yeni madde</button>
+  <div class="yrw"><button class="btn link yyeni" data-ymyeni="${i}">+ Yeni madde</button><button class="btn link yyeni" id="yalt${i}" data-yalt="${i}" ${x.kartlar.length?'':'hidden'}>${(S.yga||{})[i]?'‹ Ayrıntıyı bitir':'↳ Ayrıntı ekle'}</button></div>
   <p class="ysay" id="ysay"><span id="ysayn">${ymSay(x.kartlar.length)}</span> ${ypLink('yaz','Örnek gör')}</p>
   ${x.foto?'':fKutu(x,i)}
   ${yapS.length?`<p class="yuyari" id="yuyari">“${esc(kisa(yapS[0].text))}” derste <b>yaptığınız</b> bir şey gibi. Bundan ne <b>öğrendin</b>?</p>`:'<p class="yuyari" id="yuyari" hidden></p>'}
-  ${S.basit?'':`<details class="ydet"><summary>Hedef <span class="note">(isteğe bağlı)</span></summary>${hedefHtml(x,i)}</details>`}
-  <details class="ydet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyor musun? Dersi adım adım düşün</summary>${akisHtml(x,i)}</details>`;
- const ana=son?`<button class="btn" data-save id="ysave" ${deste().length?'':'disabled'}>Kaydet, türünü seç ›</button>`:`<button class="btn" data-yi="${i+1}">Sonraki ders: ${esc(sonraki)} ›</button>`;
- const alt2=son?`<button class="btn link ylink" data-part="0">+ Başka bir ders ekle</button>`:`<button class="btn link ylink" data-save ${deste().length?'':'disabled'}>Bugünlük bu kadar, kaydet ve türünü seç</button>`;
+  <details class="ydet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Takıldın mı? Dersi adım adım düşün</summary>${akisHtml(x,i)}${S.basit?'':`<details class="ydet yhd"><summary>Hedef <span class="note">(isteğe bağlı)</span></summary>${hedefHtml(x,i)}</details>`}</details>`;
+ const ana=son?`<button class="btn" data-save id="ysave" ${deste().length?'':'disabled'}>Kaydet ›</button>`:`<button class="btn" data-yi="${i+1}">Sonraki ders: ${esc(sonraki)} ›</button>`;
+ const alt2=son?`<button class="btn link ylink" data-part="0">+ Başka bir ders ekle</button>`:`<button class="btn link ylink" data-save ${deste().length?'':'disabled'}>Bugünlük bu kadar, kaydet</button>`;
  return gorev({ust:orn,bar:gvBar(yazAd(),0,Math.round(30+60*(i+1)/N)),baslik:'Bugün bu derste ne öğrendin?',yp:'yaz',govde:govde+`<div class="yalt">${alt2}</div>`,
   geri:i>0?`<button class="btn ghost" data-yi="${i-1}">‹ ${esc(d.dersler[i-1].ders)}</button>`:'<button class="btn ghost" data-part="0">‹ Dersler</button>',ana});
 }
-const ymSay=n=>n?`✓ ${n} bilgi kartın var`:'Her madde bir bilgi kartı olur.';
+const ymSay=n=>n?`✓ ${n} bilgi yazdın`:'';
 function ymCoklu(t){t=(t||'').trim();const br=(t.match(/[.!?…]\s+(?!not\b)(?=\p{L})/giu)||[]).length;return br>=2||t.length>170}
-const YIPU='💡 Bu maddede birden fazla bilgi var gibi. Ayırmak istersen imleci bölmek istediğin yere koyup <span class="ykb">Enter</span>’a bas.';
-function ymItem(i,j,t,gh,n){const z=D().dersler[i],yd=!gh&&z&&z.foto&&j>=z.fotoN;return `<div class="ymi${gh?' gh':''}${yd?' yd':''}"><span class="no" aria-hidden="true">${j+1}</span><div><textarea class="ytx ymt" data-ym="${i}:${j}" rows="1" placeholder="${gh?(n?'Enter’a bas, sıradaki bilgiyi yaz':'Öğrendiğin ilk bilgiyi yaz. Ör. Elektrik akımı, devreden geçen elektrik yüküdür.'):''}" aria-label="${j+1}. bilgi">${esc(t)}</textarea><div class="yipu" ${!gh&&ymCoklu(t)?'':'hidden'}>${YIPU}</div></div></div>`}
+const YIPU='💡 Burada birden fazla bilgi var gibi. Ayırmak istersen imleci bölmek istediğin yere koyup <span class="ykb">Enter</span>’a bas.';
+function ymItem(i,j,t,gh,n){const z=D().dersler[i],yd=!gh&&z&&z.foto&&j>=z.fotoN,K=z?z.kartlar:[],no=z?ymNos(i)[gh?K.length:j]:String(j+1),al=no&&/[a-z]/.test(no);return `<div class="ymi${gh?' gh':''}${yd?' yd':''}${al?' alt':''}"><span class="no" aria-hidden="true">${no}</span><div><textarea class="ytx ymt" data-ym="${i}:${j}" rows="1" placeholder="${gh?YGH(n,i):''}" aria-label="${no}. bilgi">${esc(t)}</textarea><div class="yipu" ${!gh&&ymCoklu(t)?'':'hidden'}>${YIPU}</div></div></div>`}
+function ymNos(i){const K=D().dersler[i].kartlar;let t=0,a=0;const o=K.map(k=>{if(k.alt&&t){a++;return t+String.fromCharCode(96+Math.min(a,26))}t++;a=0;return String(t)});o.push((S.yga||{})[i]&&t?t+String.fromCharCode(96+Math.min(a+1,26)):String(t+1));return o}
+const YGH=(n,i)=>n?((S.yga||{})[i]?'Bunun ayrıntısı ne?':'Başka ne vardı?'):'Bir cümle yazman yeter…';
 function ymItems(i){const K=D().dersler[i].kartlar;return K.map((k,j)=>ymItem(i,j,k.text,0,K.length)).join('')+ymItem(i,K.length,'',1,K.length)}
 function ygrow(t){t.style.height='auto';t.style.height=(t.scrollHeight+3)+'px'}
-function ymRenum(L,i){const T=[...L.querySelectorAll('.ymt')],n=T.length-1;T.forEach((t,j)=>{t.dataset.ym=i+':'+j;t.setAttribute('aria-label',(j+1)+'. bilgi');t.closest('.ymi').querySelector('.no').textContent=j+1;const gh=j===n;t.closest('.ymi').classList.toggle('gh',gh);{const z=D().dersler[i];t.closest('.ymi').classList.toggle('yd',!gh&&!!(z&&z.foto)&&j>=z.fotoN)}t.placeholder=gh?(n?'Enter’a bas, sıradaki bilgiyi yaz':'Öğrendiğin ilk bilgiyi yaz. Ör. Elektrik akımı, devreden geçen elektrik yüküdür.'):'';if(gh)t.nextElementSibling.hidden=true})}
+function ymRenum(L,i){const T=[...L.querySelectorAll('.ymt')],n=T.length-1,NO=ymNos(i);T.forEach((t,j)=>{const no=j===n?NO[NO.length-1]:(NO[j]||String(j+1));t.dataset.ym=i+':'+j;t.setAttribute('aria-label',no+'. bilgi');t.closest('.ymi').querySelector('.no').textContent=no;t.closest('.ymi').classList.toggle('alt',/[a-z]/.test(no));const gh=j===n;t.closest('.ymi').classList.toggle('gh',gh);{const z=D().dersler[i];t.closest('.ymi').classList.toggle('yd',!gh&&!!(z&&z.foto)&&j>=z.fotoN)}t.placeholder=gh?YGH(n,i):'';if(gh)t.nextElementSibling.hidden=true})}
 function ymNode(i){const w=document.createElement('div');w.innerHTML=ymItem(i,0,'',1,1);return w.firstElementChild}
-function ymSync(i){const z=D().dersler[i],L=document.getElementById('yl'+i);if(!L)return;const n=z.kartlar.filter(k=>(k.text||'').trim()).length,sy=document.getElementById('ysayn');if(sy)sy.textContent=ymSay(n);z.kartlar.forEach(k=>k.sec=!!(k.text||'').trim());{const cm=document.getElementById('ycam');if(cm)cm.hidden=!n}const dn=deste().length;document.querySelectorAll('[data-save]').forEach(b=>b.disabled=!dn);const yu=document.getElementById('yuyari'),ys=z.kartlar.find(k=>YAPILDI.test(k.text));if(yu){yu.hidden=!ys;if(ys)yu.innerHTML=`“${esc(kisa(ys.text))}” derste <b>yaptığınız</b> bir şey gibi. Bundan ne <b>öğrendin</b>?`}save()}
+function ymSync(i){const z=D().dersler[i],L=document.getElementById('yl'+i);if(!L)return;const n=z.kartlar.filter(k=>(k.text||'').trim()).length,sy=document.getElementById('ysayn');if(sy)sy.textContent=ymSay(n);z.kartlar.forEach(k=>k.sec=!!(k.text||'').trim());{const cm=document.getElementById('ycam');if(cm)cm.hidden=!n;const ya=document.getElementById('yalt'+i);if(ya){ya.hidden=!n;ya.textContent=(S.yga||{})[i]?'‹ Ayrıntıyı bitir':'↳ Ayrıntı ekle'}const q1=document.getElementById('yq1');if(q1)q1.hidden=!!n}const dn=deste().length;document.querySelectorAll('[data-save]').forEach(b=>b.disabled=!dn);const yu=document.getElementById('yuyari'),ys=z.kartlar.find(k=>YAPILDI.test(k.text));if(yu){yu.hidden=!ys;if(ys)yu.innerHTML=`“${esc(kisa(ys.text))}” derste <b>yaptığınız</b> bir şey gibi. Bundan ne <b>öğrendin</b>?`}save()}
 function ymInput(x){const [i,j]=x.dataset.ym.split(':').map(Number),z=D().dersler[i],K=z.kartlar,L=x.closest('.ylist'),v=x.value;
- const set=(k,t)=>{if(k<K.length){K[k].text=t;K[k].ad=adOner(t)}else K.push(kart(adOner(t),t,1))};
+ const set=(k,t)=>{if(k<K.length){K[k].text=t;K[k].ad=adOner(t)}else{const nk=kart(adOner(t),t,1);if((S.yga||{})[i])nk.alt=1;K.push(nk)}};
  if(v.includes('\n')){const sel=x.selectionStart,before=v.slice(0,sel),m=(before.match(/\n/g)||[]).length,c=sel-before.lastIndexOf('\n')-1,P=v.split('\n');
   if(!v.replace(/\n/g,'').trim()){x.value='';return}set(j,P[0]);x.value=P[0];const box=x.closest('.ymi');let at=box;
-  for(let q=1;q<P.length;q++){K.splice(j+q,0,kart(adOner(P[q]),P[q],1));const nd=ymNode(i);nd.querySelector('.ymt').value=P[q];at.after(nd);at=nd}
+  S.yga=S.yga||{};S.yga[i]=!!(K[j]&&K[j].alt);for(let q=1;q<P.length;q++){const nk=kart(adOner(P[q]),P[q],1);if(S.yga[i])nk.alt=1;K.splice(j+q,0,nk);const nd=ymNode(i);nd.querySelector('.ymt').value=P[q];at.after(nd);at=nd}
   if(L.lastElementChild.querySelector('.ymt').value)L.append(ymNode(i));
   while(L.children.length>1&&!L.lastElementChild.previousElementSibling.querySelector('.ymt').value&&!L.lastElementChild.querySelector('.ymt').value){L.lastElementChild.previousElementSibling.remove()}
   while(K.length&&!(K[K.length-1].text||'').trim())K.pop();
   ymRenum(L,i);const T=[...L.querySelectorAll('.ymt')];T.forEach((t,q)=>{if(q<T.length-1)t.nextElementSibling.hidden=!ymCoklu(t.value);ygrow(t)});const f=T[Math.min(j+m,T.length-1)];f.focus();const cc=m?c:Math.min(c,f.value.length);try{f.setSelectionRange(cc,cc)}catch(e){}ymSync(i);return}
  if(j>=K.length){if(!v)return;set(j,v);L.append(ymNode(i));ymRenum(L,i)}else set(j,v);
  x.nextElementSibling.hidden=!ymCoklu(v);ygrow(x);ymSync(i)}
-function ymBack(e){const x=e.target;if(e.key!=='Backspace'||!x.dataset||x.dataset.ym==null||x.value!==''||x.selectionStart!==0)return;const [i,j]=x.dataset.ym.split(':').map(Number);if(j===0)return;const z=D().dersler[i],L=x.closest('.ylist');e.preventDefault();if(j<z.kartlar.length){z.kartlar.splice(j,1);x.closest('.ymi').remove();ymRenum(L,i)}const T=[...L.querySelectorAll('.ymt')],f=T[j-1];f.focus();f.setSelectionRange(f.value.length,f.value.length);ymSync(i)}
+function ymBack(e){const x=e.target;if(e.key!=='Backspace'||!x.dataset||x.dataset.ym==null||x.value!==''||x.selectionStart!==0)return;const [i,j]=x.dataset.ym.split(':').map(Number),z=D().dersler[i],L=x.closest('.ylist');{const gh=j>=z.kartlar.length;if(gh&&(S.yga||{})[i]){e.preventDefault();S.yga[i]=false;ymRenum(L,i);ymSync(i);return}if(!gh&&z.kartlar[j].alt){e.preventDefault();delete z.kartlar[j].alt;ymRenum(L,i);ymSync(i);return}}if(j===0)return;e.preventDefault();if(j<z.kartlar.length){z.kartlar.splice(j,1);x.closest('.ymi').remove();ymRenum(L,i)}const T=[...L.querySelectorAll('.ymt')],f=T[j-1];f.focus();f.setSelectionRange(f.value.length,f.value.length);ymSync(i)}
 document.addEventListener('keydown',ymBack);
 function candHtml(x,i,k,n,tot){const j=x.kartlar.indexOf(k),h=ipucu(k.text);
  return `<div class="cand ${k.sec?'on':''}">${n>=0?`<div class="sira"><b>${n+1}</b><button class="x" data-up="${i}:${j}" ${n===0?'disabled':''} aria-label="Yukarı taşı">↑</button><button class="x" data-dn="${i}:${j}" ${n===tot-1?'disabled':''} aria-label="Aşağı taşı">↓</button></div>`:'<div class="sira"></div>'}<div class="bk"><label class="mini" for="ka${i}-${j}">Kartın adı</label><input type="text" id="ka${i}-${j}" data-ka="${i}:${j}" value="${esc(k.ad)}"><label class="mini" for="kt${i}-${j}">Bilgi</label><textarea id="kt${i}-${j}" data-kt="${i}:${j}" rows="3">${esc(k.text)}</textarea>${h?`<div class="hint">${h}</div>`:''}</div><button class="btn ${k.sec?'ghost':''} sm take" data-sec="${i}:${j}">${k.sec?'Desteden çıkar':'Desteme al'}</button></div>`}
@@ -2070,7 +2073,7 @@ function p2(){
   const cum=esc(b.text.trim())+(/[.!?…]$/.test(b.text.trim())?'':'.');
   const AKAD={sozel:'sözel bilgi',kavram:'kavram',kural:'kural',sorun:'sorun çözme',tutum:'tutum',devinsel:'devinsel işlem',bilissel:'bilişsel strateji',elestirel:'eleştirel düşünme'},y0=b.tur&&!S.basit?(yontemFor(b.tur)[0]||{}).k:'';
   const fb=b.tur?`<small>✓ Okuyunca</small>${cum} <b>Bu bilgiyi öğrenmek için ${TBAG[b.tur]}</b><span class="dkad">${TCUM[b.tur]||''}${y0?` Sonraki adımda sana bu türe uygun teknikler önerilecek, örneğin “${esc(y0)}”.`:''}</span>`:b.emin?`<small>✓ Okuyunca</small>${cum} <b>Bu bilgiyi öğrenmek için ${TBAG['?']}</b> Sorun değil; ilk pekiştirmede yeniden düşüneceksin.`:'';
-  const ban=ko&&i===0?`<p class="dkkay">✓ ${ko.n} kart günlüğüne kaydedildi. Şimdi türlerini seç.</p>`:'';
+  const ban=ko&&i===0?`<div class="dkkay"><b>✓ Yazdığın ${ko.n} bilgi, ${ko.n} bilgi kartı oldu.</b><span>Her kart tek bir bilgi. Şimdi her birinin nasıl öğrenileceğini seçeceksin.</span></div>`:'';
   const govde=`${ban}${i===0?'<p class="dkcer"><b>Burada doğru ya da yanlış tür yok.</b> Amaç, bir bilgiyi öğrenmenin birden çok yolu olduğunu görmek. Emin olmasan da seç; sonra değiştirebilirsin.</p>':''}
   ${n>1?`<div class="pknok dknok" aria-hidden="true">${L.map(([,bb],j)=>`<i class="${j===i?'on':!bekler(bb)?'ok':''}"></i>`).join('')}</div>`:''}
   <div class="dkpw ${i<n-1?'peek':''} ${i>0?'peekl':''}"><div class="dkswipe" data-swipe="kart"><div class="dkcard dksq ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
@@ -3856,7 +3859,7 @@ async function fEkle(i,file){const x=D().dersler[i];if(!x||!file)return;try{cons
 function fDoldur(){document.querySelectorAll('img[data-fimg]:not([src])').forEach(async im=>{const k=im.dataset.fimg;if(!(k in FOTO)){try{FOTO[k]=await fIs('readonly',st=>st.get(k))||''}catch(e){FOTO[k]=''}}if(FOTO[k])im.src=FOTO[k];else{const w=im.closest('[data-fyer]');if(w)w.outerHTML='<p class="note">Defter fotoğrafı bu cihazda yok.</p>'}})}
 new MutationObserver(()=>fDoldur()).observe(document.documentElement,{childList:true,subtree:true});
 function fKutu(x,i){const n=x.kartlar.filter(k=>(k.text||'').trim()).length;
- if(x.foto)return `<div class="yfoto" data-fyer="1"><img data-fimg="${x.foto}" alt="Defterinin fotoğrafı" data-fbuyut="${x.foto}"><div class="yfalt"><span>📷 Defterinin fotoğrafı</span><button class="btn link" data-yfsil="${i}">Kaldır</button></div><p class="yfsor">Eksik kalan bir şey var mı? Aşağıdaki listeye ekle.</p></div>`;
+ if(x.foto)return `<div class="yfoto" data-fyer="1"><img data-fimg="${x.foto}" alt="Defterinin fotoğrafı" data-fbuyut="${x.foto}"><div class="yfalt"><span>📷 Defterinin fotoğrafı</span><button class="btn link" data-yfsil="${i}">Kaldır</button></div><p class="yfsor">Eksik kalanı aşağıya <b>kendi cümlenle</b> ekle; aynen kopyalama.</p></div>`;
  return `<label class="ycam" id="ycam" ${n?'':'hidden'}><input type="file" accept="image/*" capture="environment" data-yfoto="${i}" hidden><span class="ic" aria-hidden="true">📷</span><span><b>Şimdi defterine bak</b><small>İsteğe bağlı. Defterinin fotoğrafını çek, eksik kalanı ekle.</small></span></label>`}
 function fThumb(key){return `<button class="fthumb" data-fyer="1" data-fbuyut="${key}"><img data-fimg="${key}" alt=""><span><b>Defter sayfası</b><small>Dokununca büyür</small></span></button>`}
 document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.yfoto!=null&&t.files&&t.files[0])fEkle(+t.dataset.yfoto,t.files[0])});
@@ -3959,6 +3962,7 @@ addEventListener('resize',()=>{if(S.tab==='strateji'&&(S.stab||'plan')==='plan')
 document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';if(S.gokGor){S.gok='';S.gokGor=0}
  if(S.edDon&&S.tab==='yeni'&&('edback' in ds||(ds.tab&&['bugun','gunluk'].includes(ds.tab)))){edBack();return}
+ if(ds.yalt!=null){const i=+ds.yalt;S.yga=S.yga||{};S.yga[i]=!S.yga[i];const L=document.getElementById('yl'+i);if(L){ymRenum(L,i);const g=[...L.querySelectorAll('.ymt')].pop();g.focus()}ymSync(i);save();return}
  if(ds.ymyeni!=null){const L=document.getElementById('yl'+ds.ymyeni),g=L&&[...L.querySelectorAll('.ymt')].pop();if(g){g.focus();g.scrollIntoView({block:'center',behavior:'smooth'})}return}
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if(S.kac&&!ds.kac&&!('kdel' in ds)&&!('kacx' in ds)){S.kac=null;S.kacSil=null}
@@ -4179,7 +4183,7 @@ document.addEventListener('click',e=>{
   (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';if(dkCalis()){S.dkyap=T(k.tek)?.k||'';const A=S.edDon?[]:dkAday(dkList()),nx=A.findIndex(([,b2])=>!b2.tek&&!b2.bitti);if(nx>=0){S.tfaz='yontem';S.ykart=nx;S.ydk=-1;S.yzor=null;S.ymore=0;S.dkc=null;S.toast='✓ Kartın tamam. Sıradaki kartın için de nasıl çalışacağını seç.'}else S.tfaz='bitti';S.tanim='in-r'}top()}
  else if(ds.geri!=null&&dkCalis()){const k=K();if(k){k.tek='';k.urun={};k.bitti=false;k.yrd=''}S.tfaz='yontem';S.tanim='in-l'}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
- else if('save' in ds){d.dersler.forEach(z=>{let j=0;z.kartlar.forEach(k=>{if((k.text||'').trim()){k.defter=z.foto&&j>=z.fotoN?1:0;j++}});if(z.foto)dkLog('foto',{s:'kaydedildi',ek:z.kartlar.filter(k=>k.defter).length})});const L=deste(),nid='e'+Date.now();if(S.deneme&&!S.deneme.id)S.deneme.id=nid;S.entries.push({id:nid,tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis,foto,fotoN})=>({ders,konu,kazanim,unite:unite||'',...(foto?{foto,fotoN}:{}),hedef:hedef&&['kosul','neyi','dav','olcut'].some(f=>(hedef[f]||'').trim())?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun,defter})=>({ders,ad:ad||adOner(text),text,...(defter?{defter:1}:{}),tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
+ else if('save' in ds){d.dersler.forEach(z=>{let j=0;z.kartlar.forEach(k=>{if((k.text||'').trim()){k.defter=z.foto&&j>=z.fotoN?1:0;j++}});if(z.foto)dkLog('foto',{s:'kaydedildi',ek:z.kartlar.filter(k=>k.defter).length})});d.dersler.forEach(z=>{let p=null;z.kartlar.forEach(k=>{if(!(k.text||'').trim())return;if(k.alt&&p)k._p=p;else{delete k._p;if(!k.alt)p=k}})});const L=deste(),nid='e'+Date.now();if(S.deneme&&!S.deneme.id)S.deneme.id=nid;S.entries.push({id:nid,tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis,foto,fotoN})=>({ders,konu,kazanim,unite:unite||'',...(foto?{foto,fotoN}:{}),hedef:hedef&&['kosul','neyi','dav','olcut'].some(f=>(hedef[f]||'').trim())?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun,defter,_p})=>({ders,ad:ad||adOner(text),text,...(defter?{defter:1}:{}),...(_p&&L.indexOf(_p)>=0?{alt:1,ilgili:[nid+'|'+L.indexOf(_p)]}:{}),tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
   S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.dkyap='';S.dkyarim='';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
  else if('reset' in ds){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;top()}
  else if(ds.gunSec){S.calSel=ds.gunSec;if(S.tab==='gunluk'){S.gday=ds.gunSec;S.cal=ds.gunSec.slice(0,7)}}
