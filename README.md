@@ -4,7 +4,7 @@
 
 - Sürüm 2: https://erdemcevikk.github.io/ogrenme-gunlugu-2/
 - Deneme sürümü: https://erdemcevikk.github.io/ogrenme-gunlugu-deneme/
-- Tanıtım sayfası (öğrenci, öğretmen, veli ve eğitimci rehberleri, basılı kitapçıklar): https://erdemcevikk.github.io/ogrenme-gunlugu-deneme/tanitim/
+- Tanıtım sayfası (kullanım, basılı kitapçıklar, tasarım ve kaynaklar): https://erdemcevikk.github.io/ogrenme-gunlugu-deneme/tanitim/
 
 Deneme sürümü ayrı bir kayıt alanı kullanır; Sürüm 2'deki kayıtları görmez ve onlara dokunmaz.
 

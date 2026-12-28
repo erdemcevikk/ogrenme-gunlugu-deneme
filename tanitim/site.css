@@ -102,3 +102,27 @@ footer b{color:#fff}
  footer .w{grid-template-columns:1fr}
 }
 @media (max-width:520px){.logo{font-size:16px}.logo img{width:30px;height:30px}.ust nav .btn{padding:7px 11px;font-size:13px}.adimlar,.roller,.kitaplar{grid-template-columns:1fr}.adim .resim{height:220px}}
+
+.hero{padding:84px 0 70px;min-height:calc(100vh - 62px);display:flex;align-items:center}
+.hero .w{width:100%}
+.lead p{margin:0 0 14px}
+.kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kart{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid var(--cizgi);border-radius:20px;padding:28px 24px;text-decoration:none;color:var(--yazi);transition:.15s}
+.kart:hover{border-color:var(--ana2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,40,90,.12)}
+.kart .vurgu{font-size:34px;white-space:nowrap;line-height:1.05;font-weight:700;color:var(--ana2);letter-spacing:-.01em}
+.kart b{font-size:22px;color:var(--ana)}
+.kart span{color:#374151;font-size:16px;flex:1}
+.kart i{font-style:normal;font-weight:600;color:var(--ana2)}
+section.giris2{min-height:calc(100vh - 62px);display:flex;align-items:center;background:var(--zemin)}
+section.giris2 .w{width:100%}
+.metin{max-width:780px}
+.metin p{margin:0 0 14px;color:#374151;font-size:17.5px;text-align:justify;hyphens:auto}
+.metin h2{margin-top:10px}
+.geri{display:inline-block;margin:26px 0 0;font-size:15px;text-decoration:none}
+.bas{background:linear-gradient(180deg,#eef1fb,#fff);padding:52px 0 26px}
+.bas h1{font-size:40px}
+.diger{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.diger a{display:block;border:1.5px solid var(--cizgi);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--yazi);background:#fff}
+.diger a b{display:block;color:var(--ana);font-size:18px}.diger a .vurgu{font-size:26px;font-weight:700;color:var(--ana2)}
+@media (max-width:900px){.kartlar{grid-template-columns:1fr 1fr}.diger{grid-template-columns:1fr}.hero,section.giris2{min-height:auto}.bas h1{font-size:30px}}
+@media (max-width:520px){.kartlar{grid-template-columns:1fr}.kart .vurgu{font-size:34px}}
