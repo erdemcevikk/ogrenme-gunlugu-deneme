@@ -58,6 +58,7 @@ section.gri{background:var(--zemin)}
 .kitap .kap img{box-shadow:0 8px 20px rgba(30,40,90,.18);border-radius:4px 4px 0 0}
 .kitap .ic{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .kitap .ic b{font-size:18px;color:var(--ana)}
+.ikib{display:flex;gap:8px;flex-wrap:wrap}.galeri{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;margin-bottom:26px;scroll-snap-type:x mandatory}.galeri figure{margin:0;flex:0 0 230px;scroll-snap-align:start}.galeri img{border-radius:6px;box-shadow:0 8px 20px rgba(30,40,90,.16);background:#fff}.galeri figcaption{font-size:13.5px;color:var(--gri);margin-top:8px;text-align:center}.video{margin:0 0 10px}.video video{width:100%;border-radius:16px;box-shadow:0 14px 34px rgba(30,40,90,.18);background:#000;display:block}
 .kitap .ic span{font-size:14.5px;color:#374151;flex:1}
 .kitap .ic small{color:var(--gri);font-size:13px}
 .akis{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-bottom:56px}
