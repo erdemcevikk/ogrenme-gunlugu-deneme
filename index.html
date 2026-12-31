@@ -1380,6 +1380,14 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 
+
+/* Günlüğüm: dersler */
+.dkl{display:grid;gap:10px;margin-top:8px}
+.dkr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #dde1ea;border-left:6px solid #3552c9;border-radius:16px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.dkr.bos{border-left-color:#c9cfdf}.dkr.bos .dkb b{color:#5b6474}
+.dkb{flex:1;display:flex;flex-direction:column;gap:3px}.dkb b{font-size:17px}.dkb>span{color:#5b6474;font-size:14px}.dkb small{color:#9a5b00;font-size:13px;font-weight:600}
+.dkc{font-size:22px;color:#8a93ad}
+.dktk{margin-top:16px}
 /* Ana menü: altta sabit üç sekme */
 #altbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:#fff;border-top:1px solid #dde1ea;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(30,40,90,.06)}
 body.altvar #altbar{display:flex}
@@ -1411,7 +1419,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v15';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v16';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2501,7 +2509,10 @@ function ana(){
  if((S.edit&&editCard())||(S.rev&&S.rev.list))return gunluk();
  if(S.kac&&!kacGet())S.kac=null;
  const sh=S.kac?kacSheet():'';
- if(S.gg){if(!S.gday)S.gday=TODAY;return `<div class="ggw"><h2 class="page-h">Geçmiş günlerim</h2><p class="lead">Bir güne dokun, o günün kartlarını gör.</p>${gListe()}</div>`+sh}
+ if(S.gg){if(!S.gday)S.gday=TODAY;
+  if(S.gmod==='takvim'){S.gall=0;return `<div class="ggw"><div class="arust"><button class="btn link geri" data-gmod="">Derslerim</button></div><h2 class="page-h">Takvim</h2><p class="lead">Bir güne dokun; o gün bütün derslerde yazdıklarını gör.</p>${gListe()}</div>`+sh}
+  if(S.gmod==='ders'&&S.cders){S.gall=1;S.gdue=0;const h=gListe();S.gall=0;return `<div class="ggw"><div class="arust"><button class="btn link geri" data-gmod="">Derslerim</button></div><h2 class="page-h">${esc(S.cders)}</h2><p class="lead">Bu derste yazdığın sayfalar, en yenisi en üstte.</p>${h}</div>`+sh}
+  S.gmod='';S.cders='';return `<div class="ggw">${dersHtml()}</div>`+sh}
  return evHtml()+sh}
 function kEdGit(e,bi,mode){const k=e.bilgiler[bi],key=e.id+'|'+bi;if(!k)return;if(!k.ad?.trim())k.ad=adOner(k.text);S.edit=null;S.editBak=null;S.msg='';S.tab='yeni';S.part=2;S.tgun=e.id;S.tses=[key];S.kayitok=null;S.rev=null;S.dkdon=1;
  const L=dkList(),ix=L.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi);
@@ -2563,7 +2574,7 @@ function evHtml(){
  const gd=t=>{const E=S.entries.filter(e=>e.tarih===t&&pfOk(ePer(e)));return !E.length?'':E.some(e=>e.bilgiler.some(bekler))?'y':'v'};
  const hafta=`<section class="hp hpw" aria-label="Bu hafta"><div class="hdh hh"><b>Bu hafta</b><span>${+pzt.slice(8)}–${+addDays(pzt,6).slice(8)} ${AYLAR[+addDays(pzt,6).slice(5,7)-1]}</span></div><div class="hwk">${[0,1,2,3,4,5,6].map(i=>{const t=addDays(pzt,i),d=gd(t);return `<button class="${t===TODAY?'on':''}" data-gg="${t}" aria-label="${trDate(t)}${d==='v'?', tamamlandı':d==='y'?', yarım kaldı':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${d}"></i></button>`}).join('')}</div><div class="hwf"><p class="hlg"><i class="v"></i>tamamlandı <i class="y"></i>türü eksik</p><button class="btn link ileri" data-gg="">Geçmiş günlerim</button></div></section>`;
  const ban=S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:'';if(S.gok)S.gokGor=1;
- return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div>${kutu}${mini}${hafta}${aynaHtml(pzt)}</div>
+ return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div>${kutu}${mini}${aynaHtml(pzt)}</div>
  <div class="hm-r"><section class="hp hpk"><div class="hdh hb"><b>Bugün yazdıkların${nk?' · '+nk+' kart':''}</b></div>${liste||bos}${nk?baska:''}</section>${yedekUyari()}</div></div>`}
 function ustBar(){
  if(!S.profil.ok||S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk'))return '';
@@ -2581,6 +2592,17 @@ function gVeri(gunsuz){const dr=S.cders||'',g=gunsuz?'':(S.gday||'');
  const E=S.entries.filter(e=>pfOk(ePer(e))&&(!g||e.tarih===g)&&(!S.gdue||isDue(e))&&(!dr||e.dersler.some(x=>x.ders===dr)&&e.bilgiler.some(b=>b.ders===dr)));
  const W=S.gdue?[]:S.ar.works.filter(w=>pfOk(wPer(w))&&(!g||(w.tarih||TODAY)===g)&&(!dr||w.ders===dr)&&isDolu(w));
  return {E,W}}
+function dersHtml(){
+ const tum=S.entries.filter(e=>pfOk(ePer(e))),M=new Map();
+ const al=d=>{if(!M.has(d))M.set(d,{d,gun:new Set(),n:0,ne:0,due:0,son:''});return M.get(d)};
+ tum.forEach(e=>e.bilgiler.forEach(b=>{if(!b.ders)return;const v=al(b.ders);v.gun.add(e.tarih);v.n++;if(bekler(b))v.ne++;if(cardDue(e,b))v.due++;if(e.tarih>v.son)v.son=e.tarih}));
+ const prog=[...new Set((S.program||[]).flat().filter(Boolean))];prog.forEach(al);
+ const L=[...M.values()].sort((a,b)=>(b.son||'').localeCompare(a.son||'')||a.d.localeCompare(b.d,'tr'));
+ const kart=v=>`<button class="dkr${v.n?'':' bos'}" data-gdac="${esc(v.d)}"><span class="dkb"><b>${esc(v.d)}</b><span>${v.n?`${v.gun.size} sayfa · ${v.n} bilgi`:'Henüz kayıt yok'}${v.son?` · son: ${trDate(v.son,{day:'numeric',month:'long'})}`:''}</span>${v.ne||v.due?`<small>${v.ne?`${v.ne} bilginin türü bekliyor`:''}${v.ne&&v.due?' · ':''}${v.due?`${v.due} bilginin pekiştirme sırası geldi`:''}</small>`:''}</span><span class="dkc" aria-hidden="true">›</span></button>`;
+ return `<h2 class="page-h">Günlüğüm</h2><p class="lead">Her dersin kendi günlüğü var. Bir derse dokun, o dersin sayfalarını gör.</p>
+ ${S.kaydedildi?`<div class="okbanner">✓ ${S.kaydedildi} bilgi günlüğüne eklendi.</div>`:''}
+ ${L.length?`<div class="dkl">${L.map(kart).join('')}</div>`:`<div class="empty">Henüz bir şey yazmadın. <button class="btn link ileri" data-tab="yeni">Bugün öğrendiklerini yaz</button></div>`}
+ <p class="dktk"><button class="btn link ileri" data-gmod="takvim">Takvime göre gör</button></p>`}
 function gListe(){
  const nDue=S.entries.filter(e=>pfOk(ePer(e))).reduce((a,e)=>a+e.bilgiler.filter(b=>cardDue(e,b)).length,0);
  const tum=S.entries.filter(e=>pfOk(ePer(e))),dersler=[...new Set([...tum.flatMap(e=>e.bilgiler.map(b=>b.ders)),...S.ar.works.filter(w=>pfOk(wPer(w))&&w.ders).map(w=>w.ders)])];
@@ -2588,9 +2610,9 @@ function gListe(){
  const A=gVeri(true),gunler=new Set([...A.E.map(e=>e.tarih),...A.W.map(w=>w.tarih||TODAY)]);
  if(!S.gday){const g=[...gunler].sort();S.gday=gunler.has(TODAY)||!g.length?TODAY:g.filter(t=>t<=TODAY).pop()||g[0]}
  const dr=S.cders||'',pAk=perKey(aktif()),pCur=S.pf||'aktif';
- const {E,W}=S.gdue?gVeri(true):gVeri();
+ const {E,W}=S.gdue||S.gall?gVeri(true):gVeri();
  const gunMap=new Map();E.forEach(e=>{const o=gunMap.get(e.tarih)||{E:[],W:[]};o.E.push(e);gunMap.set(e.tarih,o)});W.forEach(w=>{const t=w.tarih||TODAY,o=gunMap.get(t)||{E:[],W:[]};o.W.push(w);gunMap.set(t,o)});
- const gunlerT=S.gdue?[...gunMap.keys()].sort().reverse():[S.gday];
+ const gunlerT=S.gdue||S.gall?[...gunMap.keys()].sort().reverse():[S.gday];
  const pzt=addDays(S.gday,-((new Date(S.gday+'T12:00').getDay()+6)%7)),hafta=[0,1,2,3,4,5,6].map(i=>addDays(pzt,i));
  const GA7=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
  const serit=`<div class="gwk"><button class="gwa" data-gwk="-7" aria-label="Önceki hafta">‹</button><div class="gwd">${hafta.map((t,i)=>`<button class="gwg ${t===S.gday&&!S.gdue?'on':''} ${t===TODAY?'t':''}" data-gday="${t}" aria-pressed="${t===S.gday&&!S.gdue}" aria-label="${trDate(t)}${gunler.has(t)?', kayıt var':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${gunler.has(t)?(A.E.some(e=>e.tarih===t&&e.bilgiler.some(bekler))?'y':'v'):''}"></i></button>`).join('')}</div><button class="gwa" data-gwk="7" aria-label="Sonraki hafta">›</button></div>
@@ -2607,9 +2629,9 @@ function gListe(){
  return `${S.kaydedildi?`<div class="okbanner">✓ ${S.kaydedildi} bilgi kartı günlüğüne eklendi. Bir karta dokununca ayrıntısı açılır.</div>`:''}
  ${S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:''}${S.gyeni&&S.gday===TODAY?`<div class="okbanner">${esc(S.gyeni)}</div>`:''}
  ${S.gdue?`<div class="gpk"><span><b>Pekiştirme zamanı gelen kartlar</b></span><button class="btn ghost sm" data-gdue="0">‹ Günlere dön</button></div>`:nDue?'':''}
- ${S.gdue?'':serit}${chips}
+ ${S.gdue||S.gall?'':serit}${S.gall?'':chips}
  ${ornekVar?`<p class="gorn">Bunlar uygulamayı tanıman için <b>örnek kayıtlar</b>. <button class="btn link ileri" data-tab="ayarlar" data-ygit>Sil</button></p>`:''}
- ${gunlerT.length?gunlerT.map(gun).join(''):`<div class="empty">Şu an pekiştirme zamanı gelen kartın yok.</div>`}
+ ${gunlerT.length?gunlerT.map(gun).join(''):`<div class="empty">${S.gall?'Bu derste henüz kayıt yok. <button class="btn link ileri" data-tab="yeni">Bugün öğrendiklerini yaz</button>':'Şu an pekiştirme zamanı gelen kartın yok.'}</div>`}
  <details class="gfiltre"><summary>Filtrele</summary><div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${sinAd(p.sinif)} · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
   <label>Tarihe git<input type="date" data-gtarih value="${S.gday}"></label></div></details>`}
 function gKart(e,b,bi,durum){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>z.ders===b.ders)||{}).konu||'Konusuz',dueB=isDue(e);
@@ -4004,7 +4026,7 @@ document.addEventListener('click',e=>{
  if(ds.ymyeni!=null){const L=document.getElementById('yl'+ds.ymyeni),g=L&&[...L.querySelectorAll('.ymt')].pop();if(g){g.focus();g.scrollIntoView({block:'center',behavior:'smooth'})}return}
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if(S.kac&&!ds.kac&&!('kdel' in ds)&&!('kacx' in ds)){S.kac=null;S.kacSil=null}
- if('more' in ds){S.more=!S.more;renderTabs();$('#altbar').innerHTML=altBar();return}if(ds.alt){S.more=0;renderTabs();S.tab='gunluk';S.gdue=0;S.gok='';S.gyeni='';if(ds.alt==='gunlugum'){S.gg=1;S.gday=TODAY}else S.gg=0;render();window.scrollTo(0,0);return}if(S.more){S.more=0;renderTabs()}
+ if('more' in ds){S.more=!S.more;renderTabs();$('#altbar').innerHTML=altBar();return}if(ds.alt){S.more=0;renderTabs();S.tab='gunluk';S.gdue=0;S.gok='';S.gyeni='';if(ds.alt==='gunlugum'){S.gg=1;S.gday=TODAY;S.gmod='';S.cders=''}else S.gg=0;render();window.scrollTo(0,0);return}if(S.more){S.more=0;renderTabs()}
  if(ds.tab){if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gg=0;else if(!('ygit' in ds))S.gg=0;if(ds.tab==='gunluk'&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){const nk=S.entries.filter(e=>e.tarih===TODAY).reduce((t,e)=>t+e.bilgiler.length,0);S.gday=TODAY;S.gdue=0;S.gyeni=''}else if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gyeni='';if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='turler')S.tsec=null;if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='gorunum';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds?'yedek':'basitgit' in ds?'gorunum':'ana';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if(ds.kopya){kopyaAc(ds.kopya);return}
  else if('yhat' in ds){S.yhat=TODAY}
@@ -4056,7 +4078,9 @@ document.addEventListener('click',e=>{
  else if('kacx' in ds){S.kac=null;S.kacSil=null}
  else if('kdel' in ds){const g=kacGet();if(g){if(S.kacSil!==S.kac){S.kacSil=S.kac}else{const [e,,bi]=g;e.bilgiler.splice(bi,1);S.ar.works.forEach(w=>{if(w.kart&&w.kart.eid===e.id){if(w.kart.bi===bi)w.kart=null;else if(w.kart.bi>bi)w.kart.bi--}});if(!e.bilgiler.length)S.entries.splice(S.entries.indexOf(e),1);S.kac=null;S.kacSil=null;S.gok='Kart silindi.'}}}
  else if(ds.kturd||ds.kyon){const [eid,bi]=(ds.kturd||ds.kyon).split('|'),e=S.entries.find(z=>z.id===eid);if(e){S.kac=null;kEdGit(e,+bi,ds.kturd?'tur':'yon')}}
- else if(ds.gg!=null){S.gg=1;S.gday=ds.gg||TODAY;S.gdue=0;S.gok='';S.gyeni='';S.kaydedildi=null;top()}
+ else if(ds.gdac!=null){S.gg=1;S.gmod='ders';S.cders=ds.gdac;S.gdue=0;S.kaydedildi=null;S.gok='';top()}
+ else if(ds.gmod!=null){S.gg=1;S.gmod=ds.gmod;S.gdue=0;S.kaydedildi=null;if(!ds.gmod)S.cders='';else if(ds.gmod==='takvim'){S.cders='';S.gday=S.gday||TODAY}top()}
+ else if(ds.gg!=null){S.gg=1;S.gmod=ds.gg?'takvim':'';if(ds.gg)S.cders='';S.gday=ds.gg||TODAY;S.gdue=0;S.gok='';S.gyeni='';S.kaydedildi=null;top()}
  else if('ggx' in ds){S.gg=0;S.gdue=0;S.gok='';top()}
  else if(ds.kar!=null){S.kar=+ds.kar;top()}
  else if(ds.kars){S.profil.sinif=+ds.kars}
