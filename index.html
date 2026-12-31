@@ -1388,6 +1388,18 @@ html,body{overflow-x:clip}
 .dkb{flex:1;display:flex;flex-direction:column;gap:3px}.dkb b{font-size:17px}.dkb>span{color:#5b6474;font-size:14px}.dkb small{color:#9a5b00;font-size:13px;font-weight:600}
 .dkc{font-size:22px;color:#8a93ad}
 .dktk{margin-top:16px}
+
+/* Kılavuz: dört adım */
+.kga{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:10px}
+.kgi{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dde1ea;border-radius:16px;padding:12px 14px}
+.kgn{flex:none;width:30px;height:30px;border-radius:50%;background:#c62828;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.kgm{flex:1;display:flex;flex-direction:column;gap:2px}.kgm b{font-size:16.5px}.kgm span{color:#5b6474;font-size:14px;line-height:1.45}
+.kgb{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;font-weight:600}
+.kgo{position:fixed;inset:0;z-index:200}
+.kgo .kghl{background:transparent;position:fixed;border:4px solid #f08a24;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,24,40,.55);animation:kgp 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes kgp{50%{border-color:#ffb066}}
+.kgn2{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px}
+.kgn2 p{margin:0;flex:1;font-size:15.5px;line-height:1.45}.kgn2 .btn{flex:none;min-height:40px;padding:8px 16px}
 /* Ana menü: altta sabit üç sekme */
 #altbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:#fff;border-top:1px solid #dde1ea;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(30,40,90,.06)}
 body.altvar #altbar{display:flex}
@@ -1419,7 +1431,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v16';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v17';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -3405,9 +3417,28 @@ const klvL=()=>KLV.filter(k=>!S.basit||k.basit);
 const klvSec=()=>{const L=klvL();return L.find(k=>k.id===S.klv)||null};
 let KLT=null;const KLSN=3600;
 const KLVIK={kisa:'kilavuz',defa:'gunluk',hikaye:'kilavuz',yukle:'yukle',guncelle:'yardim',uyari:'ayyedek',bugun:'bugun',yaz:'yeni',tur:'tur',calis:'ararac',gunluk:'gunluk',pek:'ardeg',plan:'arplan',arac:'ararac',odak:'arodak',turler:'turler',rapor:'rapor',ayarlar:'ayarlar'};
+
+/* Kılavuz: dört adım ve gerçek ekranda turuncu halka */
+function kgAdim(){const bg=()=>{S.more=0;S.tab='gunluk';S.gg=0;S.gmod='';S.klv=''};
+ const A=[
+ {ad:'Yaz',c:'Ders bitince aklında kalanları kendi cümlelerinle yaz.',go:bg,h:[['.hbt[data-tab="yeni"], .his .hbt, .hbt','Buraya dokun, dersini seç ve aklında kalanları yaz.']]},
+ {ad:'Türünü seç',c:'Yazdığın her bilginin hangi türden olduğunu seç.',go:bg,h:[['.gst.bek, [data-tgit], .his','Türü bekleyen bilgiler burada görünür. Dokun ve türünü seç.']]},
+ {ad:'Pekiştir',c:'Uygulama bilgilerini 1 gün, 1 hafta ve 1 ay sonra getirir. Önce bakmadan hatırla, sonra kontrol et.',go:bg,h:[['[data-trdue], .gst.due, .his','Pekiştirme sırası gelen bilgiler burada görünür.']]},
+ {ad:'Günlüğüm ve Çantam',c:'Yazdıklarını Günlüğüm’de ders ders bulursun. Türler, ayarlar ve bu kılavuz Çantam’dadır.',go:bg,h:[['#altbar [data-alt="gunlugum"]','Yazdıklarını burada ders ders bulursun.'],['#altbar [data-more]','Öğrenme türleri, ayarlar ve kılavuz burada.']]}];
+ if(!S.basit)A.push({ad:'Araçlarım ve Raporlarım',c:'Haftalık planını, öğrenme araçlarını ve raporlarını Çantam’da bulursun.',go:()=>{bg();S.more=1},h:[['.csheet [data-tab="strateji"]','Haftalık plan ve öğrenme araçları burada.'],['.csheet [data-tab="rapor"]','Haftanın ve dönemin raporu burada.']]});
+ return A}
+function kgHalka(h,i){document.querySelectorAll('.kgo').forEach(x=>x.remove());if(i>=h.length)return;
+ const [sel,not]=h[i];const el=[...document.querySelectorAll(sel)].find(x=>x.offsetParent!==null||getComputedStyle(x).position==='fixed');
+ if(!el){kgHalka(h,i+1);return}
+ el.scrollIntoView({block:'center'});
+ setTimeout(()=>{const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='kgo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Kılavuz');
+  const p=8,alt=r.top>window.innerHeight*0.55;
+  o.innerHTML=`<div class="kghl" style="left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px"></div><div class="kgn2" style="${alt?`bottom:${window.innerHeight-r.top+p+12}px`:`top:${r.bottom+p+12}px`}"><p>${not}</p><button class="btn">${i+1<h.length?'Sonraki':'Tamam'}</button></div>`;
+  o.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();kgHalka(h,i+1)},true);document.body.appendChild(o);o.querySelector('button').focus()},260)}
 function kilavuz(){const L=klvL(),k=klvSec();
- if(!k)return `<h2 class="page-h">Kullanım kılavuzu</h2><p class="arana-l">Bir konuya dokun. Ekranlar kendiliğinden ilerler; turuncu halka <span class="kltapor" aria-hidden="true"></span> nereye dokunacağını gösterir.</p>
-  ${KLVG.map(([g,gl])=>{const G=L.filter(x=>x.grup===g);return G.length?`<h3 class="klgh">${gl}</h3><div class="arana klana">${G.map(x=>`<button class="arak" data-klv="${x.id}"><span class="araki" aria-hidden="true">${ico(KLVIK[x.id]||'kilavuz')}</span><span class="arakm"><b>${x.ad}</b><span>${x.alt}</span><small>${x.makale?'Okuma metni':x.kare.length+' adım'}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`:''}).join('')}`;
+ if(!k){const A=kgAdim(),O=L.filter(x=>x.grup==='bas');return `<h2 class="page-h">Kullanım kılavuzu</h2><p class="arana-l">Uygulama dört adımla kullanılır. Basılı günlüğündeki adımlar da aynıdır. “Göster” düğmesine dokunursan uygulama o ekranı açar ve dokunacağın yeri turuncu bir halkayla gösterir.</p>
+  <ol class="kga">${A.map((a,n)=>`<li class="kgi"><span class="kgn" aria-hidden="true">${n+1}</span><span class="kgm"><b>${a.ad}</b><span>${a.c}</span></span><button class="btn kgb" data-kgos="${n}" aria-label="${a.ad}: göster">Göster</button></li>`).join('')}</ol>
+  <h3 class="klgh">Okuma metinleri ve diğer konular</h3><div class="arana klana">${O.map(x=>`<button class="arak" data-klv="${x.id}"><span class="araki" aria-hidden="true">${ico(KLVIK[x.id]||'kilavuz')}</span><span class="arakm"><b>${x.ad}</b><span>${x.alt}</span><small>${x.makale?'Okuma metni':x.kare.length+' adım'}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
  const i=L.indexOf(k),son=L[i+1];
  const ust=`<div class="arust"><button class="btn link geri" data-klv="">Kullanım kılavuzu</button></div><h2 class="page-h">${k.ad}</h2>`;
  const ileri=son?`<p class="klson"><button class="btn link ileri" data-klv="${son.id}">Sonraki konu: ${son.ad}</button></p>`:'';
@@ -4118,6 +4149,7 @@ document.addEventListener('click',e=>{
  else if(ds.tak!=null){S.takAc=S.takAc===+ds.tak?null:+ds.tak}
  else if('hepsi' in ds){for(const x of new Set(S.program[d.gun]||[]))if(!d.dersler.some(z=>z.ders===x))d.dersler.push({ders:x,konu:'',kazanim:'',metin:'',kartlar:[]})}
  else if(ds.up||ds.dn){const [i,j]=(ds.up||ds.dn).split(':').map(Number),L=d.dersler[i].kartlar,A=L.filter(k=>k.sec),n=A.indexOf(L[j]),m=ds.up?n-1:n+1;if(n>=0&&m>=0&&m<A.length){const a=L.indexOf(A[n]),b=L.indexOf(A[m]);[L[a],L[b]]=[L[b],L[a]]}}
+ else if(ds.kgos!=null){const a=kgAdim()[+ds.kgos];if(a){a.go();render();window.scrollTo(0,0);setTimeout(()=>kgHalka(a.h,0),120)}return}
  else if(ds.klv!=null&&'klv' in ds){S.klv=ds.klv||'';S.klvi=0;top()}
  else if(ds.klk){S.klvi=(S.klvi||0)+(+ds.klk);S.klvdur=true;klvCiz(true);klvBasla();return}
  else if('klpp' in ds){S.klvdur=!S.klvdur;klvBasla();return}
