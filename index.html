@@ -1409,18 +1409,18 @@ const yilOf=t=>{const d=parse(t),y=d.getFullYear();return d.getMonth()>=8?`${y}�
 const donemOf=t=>{const m=parse(t).getMonth();return (m>=8||m===0)?1:2};
 const YILLAR=(()=>{const y=parseInt(yilOf(TODAY));return Array.from({length:12},(_,i)=>`${y-2+i}–${y-1+i}`)})();
 const yilL=v=>v&&!YILLAR.includes(v)?[v,...YILLAR]:YILLAR;
-const SINIFLAR=[1,2,3,4,5,6,7,8,9,10,11,12];
+const SINIFLAR=[1,2,3,4,5,6,7,8,9,10,11,12,13,14];const sinAd=n=>+n===13?'Üniversite':+n===14?'Yetişkin':n+'. sınıf';
 const aktif=()=>({yil:S.profil.yil,sinif:+S.profil.sinif,donem:+S.profil.donem});
-function perOf(t){const P=S.profil,y=yilOf(t),fark=(parseInt(P.yil)||parseInt(y))-parseInt(y);return {yil:y,sinif:Math.max(1,(+P.sinif||7)-fark),donem:donemOf(t)}}
+function perOf(t){const P=S.profil,y=yilOf(t),fark=(parseInt(P.yil)||parseInt(y))-parseInt(y);return {yil:y,sinif:(+P.sinif>12?+P.sinif:Math.max(1,(+P.sinif||7)-fark)),donem:donemOf(t)}}
 const perKey=p=>`${p.yil}|${p.sinif}|${p.donem}`;
-const perAd=p=>`${p.sinif}. sınıf · ${p.donem}. dönem · ${p.yil}`;
+const perAd=p=>`${sinAd(p.sinif)} · ${p.donem}. dönem · ${p.yil}`;
 const ePer=e=>e.per||perOf(e.tarih);
 const wPer=w=>w.per||perOf(w.tarih||TODAY);
 const gPer=g=>g.per||perOf((g.kayit||TODAY).slice(0,10));
 function pfOk(per){const f=S.pf||'aktif';if(f==='hepsi')return true;return perKey(per)===(f==='aktif'?perKey(aktif()):f)}
 function perListe(){const m=new Map(),add=p=>{if(p)m.set(perKey(p),p)};add(aktif());S.entries.forEach(e=>add(ePer(e)));S.ar.works.forEach(w=>add(wPer(w)));S.degs.forEach(g=>add(gPer(g)));return [...m.values()].sort((a,b)=>perKey(b).localeCompare(perKey(a)))}
-function perSec(){const cur=S.pf||'aktif',ak=perKey(aktif());return `<div class="persec" role="group" aria-label="Dönem seç"><span class="note">Dönem:</span>${perListe().map(p=>{const k=perKey(p),on=cur===k||(cur==='aktif'&&k===ak);return `<button class="chip sm ${on?'on':''}" data-pfil="${k===ak?'aktif':k}" aria-pressed="${on}">${p.sinif}. sınıf · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===ak?' · şimdiki':''}</button>`}).join('')}<button class="chip sm ${cur==='hepsi'?'on':''}" data-pfil="hepsi" aria-pressed="${cur==='hepsi'}">Hepsi</button></div>`}
-function kimHtml(){const P=S.profil;return `<button class="kim" data-tab="ayarlar" title="Ayarlar"><b>${esc(P.ad||'Adını ekle')}</b><span>${P.sinif}. sınıf${P.sube?' / '+esc(P.sube):''} · ${P.donem}. dönem · ${P.yil}</span></button>`}
+function perSec(){const cur=S.pf||'aktif',ak=perKey(aktif());return `<div class="persec" role="group" aria-label="Dönem seç"><span class="note">Dönem:</span>${perListe().map(p=>{const k=perKey(p),on=cur===k||(cur==='aktif'&&k===ak);return `<button class="chip sm ${on?'on':''}" data-pfil="${k===ak?'aktif':k}" aria-pressed="${on}">${sinAd(p.sinif)} · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===ak?' · şimdiki':''}</button>`}).join('')}<button class="chip sm ${cur==='hepsi'?'on':''}" data-pfil="hepsi" aria-pressed="${cur==='hepsi'}">Hepsi</button></div>`}
+function kimHtml(){const P=S.profil;return `<button class="kim" data-tab="ayarlar" title="Ayarlar"><b>${esc(P.ad||'Adını ekle')}</b><span>${sinAd(P.sinif)}${P.sube?' / '+esc(P.sube):''} · ${P.donem}. dönem · ${P.yil}</span></button>`}
 
 /* ================= VERİ ================= */
 const DERSLER=['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İngilizce','Din Kültürü ve Ahlak Bilgisi','Teknoloji ve Tasarım','Beden Eğitimi ve Spor','Görsel Sanatlar','Müzik','Rehberlik','Seçmeli ders'];
@@ -1927,7 +1927,7 @@ function karsilama(){
  if(k===1){const sn=+P.sinif||7,ana=[5,6,7,8],hep=S.karhep||!ana.includes(sn);
  return `<div class="kar">${nok}<h1>Seni tanıyalım</h1><p class="karl">İki soru, sonra başlıyoruz.</p>
  <label class="karlb" for="kar-ad">Adın <span class="note">(isteğe bağlı)</span></label><input type="text" id="kar-ad" data-pf="ad" value="${esc(P.ad)}" maxlength="60" placeholder="Örneğin Elif">
- <p class="karlb">Kaçıncı sınıftasın?</p><div class="karsin">${(hep?SINIFLAR:ana).map(n=>`<button class="ksn${n===sn?' on':''}" data-kars="${n}" aria-pressed="${n===sn}">${n}</button>`).join('')}</div>
+ <p class="karlb">Kaçıncı sınıftasın?</p><div class="karsin">${(hep?SINIFLAR:ana).map(n=>`<button class="ksn${n===sn?' on':''}" data-kars="${n}" aria-pressed="${n===sn}">${n>12?sinAd(n):n}</button>`).join('')}</div>
  ${hep?'':'<button class="btn link" data-karhep>Başka bir sınıf ›</button>'}
  <div class="karbil">Dönem ve eğitim yılı tarihten bulundu: <b>${P.donem}. dönem · ${esc(P.yil)}</b>. Okulunu, şubeni ve ders programını sonra <b>Ayarlar</b>'da ekleyebilirsin.</div>
  <div class="karalt"><button class="btn link" data-kar="0">‹ Geri</button><button class="btn karbtn" data-kar="2">Devam ›</button></div></div>`}
@@ -1939,7 +1939,7 @@ function karsilama(){
  <div class="karalt"><button class="btn link" data-kar="1">‹ Geri</button><button class="btn link" data-karbit="0">Önce uygulamayı gezeyim</button></div></div>`}
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
 function profilForm(){const P=S.profil;return `<div class="pgrid"><div><label for="pf-ad">Adım soyadım <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-ad" data-pf="ad" value="${esc(P.ad)}" maxlength="60"></div><div><label for="pf-okul">Okulum <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-okul" data-pf="okul" value="${esc(P.okul)}" maxlength="80"></div>
- <div><label for="pf-sinif">Sınıfım</label><select id="pf-sinif" data-pf="sinif">${SINIFLAR.map(n=>`<option value="${n}" ${+P.sinif===n?'selected':''}>${n}. sınıf</option>`).join('')}</select></div><div><label for="pf-sube">Şubem</label><input type="text" id="pf-sube" data-pf="sube" value="${esc(P.sube)}" maxlength="4" placeholder="ör. B"></div>
+ <div><label for="pf-sinif">Sınıfım</label><select id="pf-sinif" data-pf="sinif">${SINIFLAR.map(n=>`<option value="${n}" ${+P.sinif===n?'selected':''}>${sinAd(n)}</option>`).join('')}</select></div><div><label for="pf-sube">Şubem</label><input type="text" id="pf-sube" data-pf="sube" value="${esc(P.sube)}" maxlength="4" placeholder="ör. B"></div>
  <div><label for="pf-donem">Dönem</label><select id="pf-donem" data-pf="donem">${[1,2].map(n=>`<option value="${n}" ${+P.donem===n?'selected':''}>${n}. dönem</option>`).join('')}</select></div><div><label for="pf-yil">Eğitim yılı</label><select id="pf-yil" data-pf="yil">${yilL(P.yil).map(y=>`<option ${P.yil===y?'selected':''}>${y}</option>`).join('')}</select></div></div>`}
 function akisHtml(x,i){const A=akisOf(x);return `<p class="note" style="margin:8px 0">Aklına bir şey gelmiyorsa dersi baştan hatırla: hangi bölümler vardı, her birinde ne öğrendin? Yazdığın bir parçayı seçip “Seçtiğimi karta dönüştür”e basarsan yukarıdaki listeye eklenir.</p><div class="akb"><h4><span class="akh">A</span>Dersin bölümleri</h4><p class="note">Dersin bölümlerine sırayla dokun. Aynı bölüm birden fazla olabilir.</p>
     <div class="chips">${AKT.filter(a=>a[0]!=='genel').map(a=>`<button class="chip sm" data-akekle="${i}:${a[0]}">+ ${a[1]}</button>`).join('')}</div>
@@ -2570,7 +2570,7 @@ function gListe(){
  ${S.gdue?'':serit}${chips}
  ${ornekVar?`<p class="gorn">Bunlar uygulamayı tanıman için <b>örnek kayıtlar</b>. <button class="btn link" data-tab="ayarlar" data-ygit>Sil</button></p>`:''}
  ${gunlerT.length?gunlerT.map(gun).join(''):`<div class="empty">Şu an pekiştirme zamanı gelen kartın yok.</div>`}
- <details class="gfiltre"><summary>Filtrele</summary><div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${p.sinif}. sınıf · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
+ <details class="gfiltre"><summary>Filtrele</summary><div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${sinAd(p.sinif)} · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
   <label>Tarihe git<input type="date" data-gtarih value="${S.gday}"></label></div></details>`}
 function gKart(e,b,bi,durum){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>z.ders===b.ders)||{}).konu||'Konusuz',dueB=isDue(e);
  return `<details class="kk gk g2"><summary><span class="gkt"><small class="gktur" style="--tc:${bekler(b)?'#b83c0f':TURRENK[b.tur]||'#4a5568'}"${bekler(b)?'':turTip(b.tur)}>${bekler(b)?'Türü bekliyor':TURTAKMA[b.tur]||'Tür yok'}</small><b class="gkb">${esc(b.ad||adOner(b.text))}</b></span>${durum?durum(e,b,bi):''}<span class="gchev" aria-hidden="true">›</span></summary>
@@ -3126,7 +3126,7 @@ function rapOzet(){const V=ozetVeri(),hk=S.rp.hk||0,P=S.profil,bas=`${trDate(V.a
   ${S.rmsg?`<p class="${S.rmsg.startsWith('✓')?'okmsg':'badmsg'}">${esc(S.rmsg)}</p>`:''}</div>`}
 async function ozetIndir(){const V=ozetVeri(),P=S.profil,t=`Haftalık özet · ${trDate(V.a,{day:'numeric',month:'long'})} – ${trDate(V.b,{day:'numeric',month:'long',year:'numeric'})}`;
  const html=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${pesc(t)}</title><style>${PCSS}${RCSS}.klp{position:static}
-</style></head><body><div class="bar"><button onclick="print()" style="font-size:16px;padding:8px 18px">Yazdır / PDF olarak kaydet</button></div><div class="pg"><h1>Öğrenme günlüğüm</h1><div class="k">${pesc(t)}${P.ad?' · '+pesc(P.ad):''} · ${P.sinif}. sınıf${P.sube?' / '+pesc(P.sube):''}</div>${ozetIc(V,1)}</div></body></html>`;
+</style></head><body><div class="bar"><button onclick="print()" style="font-size:16px;padding:8px 18px">Yazdır / PDF olarak kaydet</button></div><div class="pg"><h1>Öğrenme günlüğüm</h1><div class="k">${pesc(t)}${P.ad?' · '+pesc(P.ad):''} · ${sinAd(P.sinif)}${P.sube?' / '+pesc(P.sube):''}</div>${ozetIc(V,1)}</div></body></html>`;
  try{await DL.save({filename:dosyaAdi('haftalik-ozet-'+V.a)+'.html',data:html});S.rmsg='✓ Özet indirildi. Tarayıcıda aç ve “Yazdır”a bas.'}catch(e){S.rmsg=e?.code==='declined'?'İndirme iptal edildi.':'Özet şu an indirilemedi.'}render()}
 function rapor(){return `<h2 class="page-h">Raporlarım</h2>`+rapor0()}
 function rapUst(){return `<h2 class="page-h">Raporlarım</h2><div class="chips" style="margin:0 0 16px" role="group" aria-label="Rapor türü">${[['ozet','Tek sayfa haftalık özet'],['ayrinti','Ayrıntılı rapor (PDF, Excel)']].map(([id,l])=>`<button class="chip ${(S.rp.gor||'ayrinti')===id?'on':''}" data-rgor="${id}" aria-pressed="${(S.rp.gor||'ayrinti')===id}">${l}</button>`).join('')}</div>`}
@@ -3164,7 +3164,7 @@ function rapHtml(V){const P=S.profil,Z=rapSayilar(V),r=S.rp,t=rapBaslik(),tf=d=>
  const nokta=l=>'●'.repeat(l)+'○'.repeat(5-l);
  const bol=[];if(r.ic.ozet)bol.push(['ozet','Özet']);if(r.ic.kart)bol.push(['kart',`Bilgi kartlarım (${V.K.length})`]);if(r.ic.is)bol.push(['is',`Araç çalışmalarım (${V.W.length})`]);if(r.ic.deg)bol.push(['deg',`Öz değerlendirmelerim (${V.G.length})`]);
  const no=id=>bol.findIndex(x=>x[0]===id)+1;
- let body=`<div class="kapak"><div class="kk">Öğrenme günlüğüm</div><h1>${pesc(t)}</h1><table class="prof"><tr><th>Öğrenci</th><td>${pesc(P.ad||'—')}</td><th>Sınıf / şube</th><td>${P.sinif}. sınıf${P.sube?' / '+pesc(P.sube):''}</td></tr><tr><th>Okul</th><td>${pesc(P.okul||'—')}</td><th>Dönem</th><td>${P.donem}. dönem · ${P.yil}</td></tr><tr><th>Kapsam</th><td>${pesc(rapAlt())}</td><th>Hazırlanma</th><td>${tf(TODAY)}</td></tr></table>
+ let body=`<div class="kapak"><div class="kk">Öğrenme günlüğüm</div><h1>${pesc(t)}</h1><table class="prof"><tr><th>Öğrenci</th><td>${pesc(P.ad||'—')}</td><th>Sınıf / şube</th><td>${sinAd(P.sinif)}${P.sube?' / '+pesc(P.sube):''}</td></tr><tr><th>Okul</th><td>${pesc(P.okul||'—')}</td><th>Dönem</th><td>${P.donem}. dönem · ${P.yil}</td></tr><tr><th>Kapsam</th><td>${pesc(rapAlt())}</td><th>Hazırlanma</th><td>${tf(TODAY)}</td></tr></table>
   <div class="icind"><b>Bu raporda</b><ol>${bol.map(([,l])=>`<li>${pesc(l)}</li>`).join('')}</ol></div></div>`;
  if(r.ic.ozet){body+=`<section><h2><span>${no('ozet')}</span>Özet</h2><div class="tiles">${Z.kut.map(([n,l])=>`<div><b>${n}</b>${pesc(l)}</div>`).join('')}</div>
   ${V.K.length?`<div class="iki"><table><tr><th>Tür</th><th class="n">Kart</th></tr>${Object.entries(Z.tur).map(([k,v])=>`<tr><td>${pesc(turIki(k)||k)}</td><td class="n">${v}</td></tr>`).join('')}</table><table><tr><th>Ders</th><th class="n">Kart</th></tr>${Object.entries(Z.ders).map(([k,v])=>`<tr><td>${pesc(k)}</td><td class="n">${v}</td></tr>`).join('')}</table></div>`:''}</section>`}
@@ -3206,10 +3206,10 @@ function xlsx(sheets){const NS='http://schemas.openxmlformats.org/spreadsheetml/
  return zipla(files)}
 function rapXlsx(V){const P=S.profil,Z=rapSayilar(V),r=S.rp,sh=[],td=d=>d?trDate(d,{day:'numeric',month:'short',year:'numeric'}):'';
  const H=c=>({c,s:3}),B=c=>({c,s:4}),LB=c=>({c,s:[6,...c.slice(1).map(()=>4)]}),TT=t=>({c:[t],s:5}),BOS={c:[''],s:0};
- const ust=(t)=>[TT('Öğrenme günlüğüm · '+t),{c:[`${P.ad?P.ad+' · ':''}${P.sinif}. sınıf${P.sube?' / '+P.sube:''} · ${P.donem}. dönem ${P.yil} · ${rapBaslik()} · ${rapAlt()}`],s:0},BOS];
+ const ust=(t)=>[TT('Öğrenme günlüğüm · '+t),{c:[`${P.ad?P.ad+' · ':''}${sinAd(P.sinif)}${P.sube?' / '+P.sube:''} · ${P.donem}. dönem ${P.yil} · ${rapBaslik()} · ${rapAlt()}`],s:0},BOS];
  const pkm=x=>{const L=x.b.pk?.log||[];return L.length?L.map(z=>`${td(z.t)}: ${PKR[z.r]||''}`).join('\n'):rvMetin(x.b)};
  if(r.ic.ozet){const rows=[TT('Öğrenme günlüğüm · Rapor özeti'),BOS,H(['Bilgi','']),
-   ...[['Rapor',rapBaslik()],['Kapsam',rapAlt()],['Öğrenci',P.ad||'—'],['Okul',P.okul||'—'],['Sınıf / şube',`${P.sinif}. sınıf${P.sube?' / '+P.sube:''}`],['Dönem',`${P.donem}. dönem · ${P.yil}`],['Hazırlanma',td(TODAY)]].map(LB),
+   ...[['Rapor',rapBaslik()],['Kapsam',rapAlt()],['Öğrenci',P.ad||'—'],['Okul',P.okul||'—'],['Sınıf / şube',`${sinAd(P.sinif)}${P.sube?' / '+P.sube:''}`],['Dönem',`${P.donem}. dönem · ${P.yil}`],['Hazırlanma',td(TODAY)]].map(LB),
    BOS,H(['Sayılar','']),...Z.kut.map(([n,l])=>LB([l,n])),
    BOS,H(['Tür','Kart sayısı']),...Object.entries(Z.tur).map(([k,v])=>LB([turIki(k)||k,v])),
    BOS,H(['Ders','Kart sayısı']),...Object.entries(Z.ders).map(([k,v])=>LB([k,v])),
@@ -3276,7 +3276,7 @@ function basitHtml(){return `<div class="card" id="basit"><h2>Basit mod</h2><p c
  <div class="row"><button class="btn ${S.basit?'ghost':''}" data-basit aria-pressed="${!!S.basit}">${S.basit?'Basit modu kapat':'Basit modu aç'}</button>${S.bmsg==='on'?'<span class="okmsg">✓ Basit mod açık</span>':S.bmsg==='off'?'<span class="okmsg">✓ Bütün bölümler açık</span>':''}</div></div>`}
 const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, basit mod','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim'],['deneme','Deneme kaydım','Neler kaydedildi, dosyayı al','aristat']];
 function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
- if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${P.sinif}. sınıf · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda',deneme:S.dkay?(dkAcik()?'Kayıt açık':'Kayıt kapalı'):''};
+ if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${sinAd(P.sinif)} · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda',deneme:S.dkay?(dkAcik()?'Kayıt açık':'Kayıt kapalı'):''};
   return `<h2 class="page-h">Ayarlar</h2><p class="lead arana-l">Bütün ayarlar yalnızca bu cihazda geçerlidir.</p><div class="arana">${AYK.filter(z=>z[0]!=='deneme'||S.dkay).map(([id,l,d,ic])=>`<button class="arak" data-atab="${id}"><span class="araki">${ico(ic)}</span><span class="arakm"><b>${l}</b><span>${d}</span><small class="${id==='yedek'&&!S.sonYedek?'uyar':''}">${dur[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
  const x=AYK.find(z=>z[0]===at)||AYK[0];
  const ust=`<div class="arust"><button class="btn link" data-atab="ana">‹ Ayarlar</button></div><h2 class="page-h">${x[1]}</h2>`;
@@ -3287,7 +3287,7 @@ function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
  if(at==='program'){const dn=S.denprog,bos=!S.program.flat().length;return (dn?'':ust)+(dn?`<div class="dnbaner"><h2>Kendi ders programın</h2><p>Her günün derslerini sırasıyla gir; uygulama her gün o günün derslerini sana hazır getirir.</p></div>`:'')+`<div class="card">${programBody()}</div>${dn?'':okulTatilKart()}`+(dn?`<div class="dnbit"><button class="btn" data-progtamam>${bos?'Şimdilik geç, günlüğüme git':'Programım hazır, günlüğüme git ›'}</button><p class="note">Programını sonra da Ayarlar › Bilgilerim › Haftalık ders programı bölümünden değiştirebilirsin.</p></div>`:'')}
  return ust+` <div class="card">${profilForm()}
   <p class="pfkay">✓ Yazdıkların ve seçtiklerin kendiliğinden kaydedilir.</p>
-  <div class="pfon"><span class="note">Raporlarında böyle görünür:</span> <b>${esc(P.ad||'Adın')}</b> · ${esc(P.okul||'Okulun')} · ${P.sinif}. sınıf${P.sube?' / '+esc(P.sube)+' şubesi':''} · ${P.donem}. dönem · ${P.yil}</div>
+  <div class="pfon"><span class="note">Raporlarında böyle görünür:</span> <b>${esc(P.ad||'Adın')}</b> · ${esc(P.okul||'Okulun')} · ${sinAd(P.sinif)}${P.sube?' / '+esc(P.sube)+' şubesi':''} · ${P.donem}. dönem · ${P.yil}</div>
   <p class="note" style="margin:10px 0 0">Ad ve okul isteğe bağlıdır; boş bırakırsan raporda görünmez. Sınıf, dönem ve eğitim yılı <b>şu anki dönemindir</b>; yeni kayıtlar bu döneme yazılır. Geçmiş bir dönemi yazmak için kayıt ekranında tarihi değiştirebilirsin.</p></div>
 `}
 let YON=null;
