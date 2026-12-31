@@ -127,3 +127,26 @@ section.giris2 .w{width:100%}
 .diger a b{display:block;color:var(--ana);font-size:18px}.diger a .vurgu{font-size:26px;font-weight:700;color:var(--ana2)}
 @media (max-width:900px){.ikili{grid-template-columns:1fr;gap:28px}.hero{padding:40px 0 36px}.kartlar{grid-template-columns:1fr 1fr}.diger{grid-template-columns:1fr}.hero,section.giris2{min-height:auto}.bas h1{font-size:30px}}
 @media (max-width:520px){.metin p{text-align:left}.hero .gorsel{height:300px}.lead{font-size:17px}h1{font-size:34px}.kartlar{grid-template-columns:1fr}.kart .vurgu{font-size:34px}}
+
+.hk{margin-left:4px}
+main.iki{min-height:calc(100vh - 62px);display:flex;align-items:center;background:linear-gradient(180deg,#eef1fb,#fff);padding:40px 0}
+main.iki .w{width:100%}
+.ikikutu{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto}
+.secim{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid var(--cizgi);border-radius:24px;padding:34px 30px;text-decoration:none;color:var(--yazi);transition:.15s;border-top:8px solid var(--rk)}
+.secim:hover{border-color:var(--rk);transform:translateY(-3px);box-shadow:0 14px 34px rgba(30,40,90,.13)}
+.sc-u{--rk:#3552c9}.sc-d{--rk:#0e7a55}
+.secim .sk{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rk)}
+.secim b{font-size:34px;line-height:1.1;color:var(--yazi)}
+.secim p{margin:0;font-size:18px;color:#374151}
+.secim p strong{color:var(--rk)}
+.secim .sn{font-size:15px;color:var(--gri);flex:1}
+.secim i{font-style:normal;font-weight:700;font-size:17px;color:var(--rk)}
+ul.ym{margin:0;padding-left:18px;font-size:14.5px;color:#374151;flex:1}ul.ym li{margin:3px 0}
+.icd{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.icd a{font-size:14.5px;text-decoration:none;border:1.5px solid var(--cizgi);background:#fff;border-radius:20px;padding:6px 13px;color:var(--ana)}
+.icd a:hover{border-color:var(--ana2)}
+section[id]{scroll-margin-top:70px}
+ul.lst{max-width:780px;color:#374151;font-size:17px;padding-left:22px}ul.lst li{margin:6px 0}
+@media (max-width:700px){.ikikutu{grid-template-columns:1fr}.secim{padding:26px 22px}.secim b{font-size:28px}}
+#uygulama .akis .gor img{flex:none;width:auto;max-width:100%;max-height:460px}
+@media (max-width:700px){#uygulama .akis .gor img{max-height:380px}}
