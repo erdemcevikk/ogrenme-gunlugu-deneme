@@ -1510,7 +1510,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v32';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v33';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2668,12 +2668,12 @@ function evHtml(){
  const gd=t=>{const E=S.entries.filter(e=>e.tarih===t&&pfOk(ePer(e)));return !E.length?'':E.some(e=>e.bilgiler.some(bekler))?'y':'v'};
  const hafta=`<section class="hp hpw" aria-label="Bu hafta"><div class="hdh hh"><b>Bu hafta</b><span>${+pzt.slice(8)}–${+addDays(pzt,6).slice(8)} ${AYLAR[+addDays(pzt,6).slice(5,7)-1]}</span></div><div class="hwk">${[0,1,2,3,4,5,6].map(i=>{const t=addDays(pzt,i),d=gd(t);return `<button class="${t===TODAY?'on':''}" data-gg="${t}" aria-label="${trDate(t)}${d==='v'?', tamamlandı':d==='y'?', yarım kaldı':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${d}"></i></button>`}).join('')}</div><div class="hwf"><p class="hlg"><i class="v"></i>tamamlandı <i class="y"></i>türü eksik</p><button class="btn link ileri" data-gg="">Geçmiş günlerim</button></div></section>`;
  const ban=S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:'';if(S.gok)S.gokGor=1;
- const czm=S.czaman||null,GK=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
+ const czm=S.czaman||null,GK=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'],GK3=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
  const yazS=[...dk].map(([d,v])=>`${esc(d||'Derssiz')} · ${v.length}`),yok=prog.filter(d=>!dk.has(d)).slice(0,2).map(d=>`${esc(d)} · henüz yok`);
  const bir=yazS.concat(yok).join('<br>')||'Henüz bir şey yazmadın.';
  const b1=tas?'<button class="btn ghost hkb" data-tab="yeni">Yazına devam et</button>':nb?`<button class="btn ghost hkb" data-tgit="">Türünü bul · ${nb}</button>`:'<button class="btn ghost hkb" data-tab="yeni">Yaz</button>';
  const YC=S.entries.filter(e=>pfOk(ePer(e))).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi])).filter(([,b])=>!b.alt&&b.tur&&!b.tek&&b.tur!=='?');
- const iki=czm&&czm.gun&&czm.gun.length?`${czm.gun.map(g=>GK[g]).join(', ')} · ${esc(czm.saat||'')}${czm.ard?' · '+esc(czm.ard):''}`:'Çalışma zamanını henüz belirlemedin.';
+ const iki=czm&&czm.gun&&czm.gun.length?`${czm.gun.map(g=>GK3[g]).join(', ')} · ${esc(czm.saat||'')}${czm.ard?' · '+esc(czm.ard):''}`:'Çalışma zamanını henüz belirlemedin.';
  const iki2=`${YC.length} içerik çalışılacak · ${DU.length} içerik hatırlanacak`;
  const b2=DU.length?'<button class="btn ghost hkb" data-trdue data-tumu>Hatırlamaya başla</button>':YC.length?`<button class="btn ghost hkb" data-kyon="${YC[0][0].id}|${YC[0][2]}">Çalışmaya başla</button>`:czm?'<button class="btn ghost hkb" data-czgit>Zamanımı değiştir</button>':'<button class="btn ghost hkb" data-czgit>Zamanımı belirle</button>';
  const ayna=czmAyna(pzt)||aynaCumle(pzt)||'';
@@ -3477,9 +3477,9 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
 function basitHtml(){const o=(on,ad,ac)=>`<button class="gso${on?' on':''}" ${on?'aria-pressed="true" disabled':'data-basit aria-pressed="false"'}><span class="gsr" aria-hidden="true"></span><span><b>${ad}</b><small>${ac}</small></span></button>`;return `<div class="card" id="basit"><h2>Ne kadarını göreyim?</h2><p class="lead" style="font-size:15px">Uygulamanın ne kadarını göreceğini seç. İstediğin zaman değiştirebilirsin; kayıtların silinmez.</p><div class="gsec">${o(!!S.basit,'Sade','Yalnızca asıl iş görünür: yaz, türünü bul ve hatırla. Günlük iş 5–10 dakika sürer. 5–8. sınıf için önerilir.')}${o(!S.basit,'Ayrıntılı','Haftalık plan, öğrenme araçları, raporlar, öz değerlendirme ve hedefler de görünür. Lise, üniversite ve yetişkin seçildiğinde sekiz türün tamamı tür ekranında doğrudan açılır.')}</div>${S.bmsg==='on'?'<p class="okmsg">✓ Sade görünüm açık</p>':S.bmsg==='off'?'<p class="okmsg">✓ Ayrıntılı görünüm açık</p>':''}</div>`}
 const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['zaman','Çalışma zamanım','Hangi günler, saat kaçta çalışacaksın','arplan'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, yazı tipi','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim'],['deneme','Deneme kaydım','Neler kaydedildi, dosyayı al','aristat']];
 
-function zamanHtml(){const c=S.czaman||{gun:[],saat:'19:30',ard:''},GK=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
+function zamanHtml(){const c=S.czaman||{gun:[],saat:'19:30',ard:''},GK3=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
  return `<div class="aset"><div class="card czk"><p class="czs">Ne zaman çalışacaksın?</p><p class="czi">Hatırlatma senin takvimine eklenir; uygulama bildirim göndermez.</p>
- <p class="czl">Günler</p><div class="czg" role="group" aria-label="Günler">${GK.map((g,i)=>`<button class="czgb${c.gun.includes(i)?' on':''}" data-czg="${i}" aria-pressed="${c.gun.includes(i)}">${g}</button>`).join('')}</div>
+ <p class="czl">Günler</p><div class="czg" role="group" aria-label="Günler">${GK3.map((g,i)=>`<button class="czgb${c.gun.includes(i)?' on':''}" data-czg="${i}" aria-pressed="${c.gun.includes(i)}">${g}</button>`).join('')}</div>
  <p class="czl"><label for="czs">Saat</label></p><input id="czs" type="time" data-czs value="${esc(c.saat||'19:30')}">
  <p class="czl"><label for="cza">Neyin hemen ardından?</label></p><input id="cza" type="text" data-cza placeholder="Örneğin akşam yemeğinden sonra" value="${esc(c.ard||'')}">
  ${S.czmsg?`<p class="okmsg">${esc(S.czmsg)}</p>`:''}
