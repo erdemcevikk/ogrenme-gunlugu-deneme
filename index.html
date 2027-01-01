@@ -1437,7 +1437,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v21';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v22';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -4124,7 +4124,7 @@ document.addEventListener('click',e=>{
  else if(ds.kars){S.profil.sinif=+ds.kars}
  else if('karhep' in ds){S.karhep=1}
  else if(ds.karders!=null){S.karders=ds.karders}
- else if(ds.karbit!=null){S.profil.ok=true;S.basit=+S.profil.sinif<=8?1:0;if(ds.karbit==='1'&&!S.program.flat().length)S.deneme={e:[],w:[]};S.profil.donem=donemOf(TODAY);S.profil.yil=yilOf(TODAY);const gi=gunIdx(),p0=tatilMi(TODAY)?[]:[...new Set(S.program[gi]||[])],prog=p0.length?p0:DERSLER,d=prog.includes(S.karders)?S.karders:p0[0]||'';S.kar=0;S.karhep=0;S.karders='';
+ else if(ds.karbit!=null){S.profil.ok=true;if(ds.karbit==='1'&&!S.program.flat().length)S.deneme={e:[],w:[]};S.profil.donem=donemOf(TODAY);S.profil.yil=yilOf(TODAY);const gi=gunIdx(),p0=tatilMi(TODAY)?[]:[...new Set(S.program[gi]||[])],prog=p0.length?p0:DERSLER,d=prog.includes(S.karders)?S.karders:p0[0]||'';S.kar=0;S.karhep=0;S.karders='';
   if(ds.karbit==='1'){S.draft={gun:gi,dersler:d?[{ders:d,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=d?1:0;S.yi=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni'}else{S.tab='gunluk'}top()}
  else if(ds.yenders!=null){S.draft={gun:gunIdx(),dersler:ds.yenders?[{ders:ds.yenders,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=ds.yenders?1:0;S.yi=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni';top()}
  else if('yukle' in ds){if(YUKP){const e=YUKP;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted'){YUKP=null;S.yukgiz=1;S.yukac=0}render()}).catch(()=>{})}else S.yukac=1}
@@ -4303,7 +4303,7 @@ document.addEventListener('click',e=>{
    if(a.k==='kuraltam'&&(y.yeni||'').trim()&&!String(bb.urun.yeni||'').trim())bb.urun.yeni=y.yeni.trim();
    if(derinEksik(bb).length&&p.lvl>4)p.lvl=4}
   (r.ozet=r.ozet||[]).push([bb.ad||adOner(bb.text),ds.pk,p.next,p.lvl]);
-  if(!r.dqd&&!S.basit&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu kart yarın yine gelecek.':`Bu kart ${s2.g||1} gün sonra yine gelecek.`};r.dqtxt=''}}
+  if(!r.dqd&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu kart yarın yine gelecek.':`Bu kart ${s2.g||1} gün sonra yine gelecek.`};r.dqtxt=''}}
   (r.dn=r.dn||{})[r.i]=ds.pk;{const n=r.list.length,nx=[...Array(n).keys()].map(k=>(r.i+1+k)%n).find(k=>!r.dn[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim='in-r'}}top()}
  else if(ds.dqok||ds.dqgec){dqKapat(!!ds.dqok);top()}
  else if(ds.aynaok){S.ayna={...(S.ayna||{}),kapandi:ds.aynaok};dkLog('ayna',{s:'tamam'});save();render()}
