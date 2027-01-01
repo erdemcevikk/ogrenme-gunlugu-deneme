@@ -1432,6 +1432,7 @@ html,body{overflow-x:clip}
 .hayna{margin:2px 4px 0;text-align:center;color:var(--muted,#5b6474);font-size:14px}
 .hdet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}.hdet summary{cursor:pointer;font-weight:700;color:#24369a;min-height:32px}
 .dkbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 2px;background:#eef0f6}.dkbar i{display:block}.dklej{font-size:12.5px!important;color:#5b6474}
+.dksim{flex:none;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;margin-right:2px}.dksim svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 /* Ana menü: altta sabit üç sekme */
 #altbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:#fff;border-top:1px solid #dde1ea;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(30,40,90,.06)}
 body.altvar #altbar{display:flex}
@@ -1463,7 +1464,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v26';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v27';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2161,11 +2162,11 @@ function p2(){
  const bar=(faz==='yontem'||faz==='calis')?bar0.replace('<span>Türünü seç</span>','<span>Kartla çalış</span>'):bar0;
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=((S.tdiger||{})[key]??(!S.basit&&+S.profil.sinif>=9))||TDIGER.includes(b.tur);
-  const ch=(id)=>{const em=id==='?',on=em?!!(b.emin&&!b.tur):b.tur===id;return `<button class="dkop dkop2 ${em?'em':''} ${on?'on':''}" data-tsec="${key}|${id}" role="radio" aria-checked="${on}" style="--tc:${em?'#7a8396':TURRENK[id]}"><span class="dkrad" aria-hidden="true"></span><span class="dkot"><b>…${TBAG[id]}</b><span class="dkex">${em?'Sorun değil; ilk pekiştirmede yeniden düşünürsün.':'Ör. '+TURTN[id][1]}</span></span></button>`};
+  const ch=(id)=>{const em=id==='?',on=em?!!(b.emin&&!b.tur):b.tur===id;return `<button class="dkop dkop2 ${em?'em':''} ${on?'on':''}" data-tsec="${key}|${id}" role="radio" aria-checked="${on}" style="--tc:${em?'#7a8396':TURRENK[id]}"><span class="dkrad" aria-hidden="true"></span><span class="dksim" aria-hidden="true" style="background:${em?'#7a8396':TURRENK[id]}"><svg viewBox="0 0 24 24">${TURIK[id]||'<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17.5v.01"/>'}</svg></span><span class="dkot"><b>…${TBAG[id]}</b><span class="dkex">${em?'Sorun değil; ilk pekiştirmede yeniden düşünürsün.':'Ör. '+TURTN[id][1]}</span></span></button>`};
   const cum=esc(b.text.trim())+(/[.!?…]$/.test(b.text.trim())?'':'.');
   const AKAD={sozel:'sözel bilgi',kavram:'kavram',kural:'kural',sorun:'sorun çözme',tutum:'tutum',devinsel:'devinsel işlem',bilissel:'bilişsel strateji',elestirel:'eleştirel düşünme'},y0=b.tur&&!S.basit?(yontemFor(b.tur)[0]||{}).k:'';
   const fb=b.tur?`<small>✓ Okuyunca</small>${cum} <b>Bunu öğrenmek için ${TBAG[b.tur]}</b><span class="dkad">${TCUM[b.tur]||''}${y0?` Sonraki adımda sana bu türe uygun teknikler önerilecek, örneğin “${esc(y0)}”.`:''}</span>`:b.emin?`<small>✓ Okuyunca</small>${cum} <b>Bunu öğrenmek için ${TBAG['?']}</b> Sorun değil; ilk pekiştirmede yeniden düşüneceksin.`:'';
-  const ban=ko&&i===0?`<div class="dkkay"><b>✓ Yazdığın ${ko.n} bilgi günlüğüne eklendi.</b><span>Ayrıntılar (1a, 1b) ait oldukları bilginin içinde durur. Şimdi her bilginin nasıl öğrenileceğini seçeceksin.</span></div>`:'';
+  const ban=ko&&i===0?`<div class="dkkay"><b>✓ Yazdığın ${ko.n} içerik günlüğüne eklendi.</b><span>Şimdi her birinin türünü bul.</span></div>`:'';
   const govde=`${ban}${i===0?'<p class="dkcer"><b>Burada doğru ya da yanlış tür yok.</b> Amaç, bir bilgiyi öğrenmenin birden çok yolu olduğunu görmek. Emin olmasan da seç; sonra değiştirebilirsin.</p>':''}
   ${n>1?`<div class="pknok dknok" aria-hidden="true">${L.map(([,bb],j)=>`<i class="${j===i?'on':!bekler(bb)?'ok':''}"></i>`).join('')}</div>`:''}
   <div class="dkpw ${i<n-1?'peek':''} ${i>0?'peekl':''}"><div class="dkswipe" data-swipe="kart"><div class="dkcard dksq ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
@@ -2196,11 +2197,11 @@ function p2(){
     <div class="dkops">${Y.map((x,j)=>j>=Y0.length&&!acik?'':op(x,j)).join('')}</div>
    </div>
    ${oku}${t&&ndGoster(t,e,bi)?ndKutu():''}
-   ${YD.length&&!acik?`<button class="btn dkdg3 ymore" data-ymore aria-expanded="false">Başka bir teknik seç (${YD.length} teknik daha) ›</button>`:''}
+   ${YD.length&&!acik?`<button class="btn dkdg3 ymore" data-ymore aria-expanded="false">Başka bir yol seç (${YD.length} yol daha) ›</button>`:''}
   </div></div>
   ${A.length>1?`<p class="dkk"><button class="btn link ileri" data-ykart>Başka bir kartla çalış</button></p>`:''}`;
   return gorev({bar,baslik:'Bunu nasıl çalışmak istersin?',alt:'İsteğe bağlı, 3–5 dakika.',govde:`<p class="ytg"><button class="btn link geri" data-tgeri="${e.id}|${bi}">Türünü değiştir</button></p>`+govde,
-   geri:S.edDon?'<button class="btn ghost" data-edback>‹ Kaydı düzenle</button>':'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:t?`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış ›</button>`:`<button class="btn ghost ydim" disabled aria-disabled="true">Bununla çalış ›</button>`});
+   geri:S.edDon?'<button class="btn ghost" data-edback>‹ Kaydı düzenle</button>':'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:t?`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Bu yolla çalış ›</button>`:`<button class="btn ghost ydim" disabled aria-disabled="true">Bu yolla çalış ›</button>`});
  }
  if(faz==='calis'){const k=dkcCard();
   const ke=S.entries.find(z=>z.bilgiler.includes(k));
