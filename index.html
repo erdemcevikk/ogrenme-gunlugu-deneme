@@ -1510,7 +1510,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v33';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v34';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2252,7 +2252,7 @@ function p2(){
  if(faz==='calis'){const k=dkcCard();
   const ke=S.entries.find(z=>z.bilgiler.includes(k));
   const tk=T(k.tek);
-  const govde=`<div class="calsr" style="--tc:${k.tur?TURRENK[k.tur]:'#c3cadb'}"><div><p>${esc(k.text)}</p><small>${esc(tk?.k||'')}<span class="calsn"></span></small></div><button class="btn link" data-geri="1">Yolu değiştir</button></div>
+  const govde=`<div class="calsr" style="--tc:${k.tur?TURRENK[k.tur]:'#c3cadb'}"><div><p>${esc(k.text)}</p><small>${esc(tk?.k||'')}<span class="calsn"></span></small></div><button class="btn ghost sm" data-geri="1">Yolu değiştir</button></div>
   <div class="calpr" aria-live="polite"></div>
   <div class="dkcard dkcal ${anim}" style="--tc:var(--ok)">${asamaView(k)}</div>${bkKutu(k)}`;
   return gorev({bar,baslik:'Şimdi çalış',yp:'calis',govde,
@@ -2549,7 +2549,7 @@ function calSus(){const v=document.querySelector('#view .dkcal');if(!v)return;co
  v.classList.toggle('calv2',!!secs.length);
  const dolu=sec=>[...sec.querySelectorAll('input,textarea,select')].some(x=>String(x.value||'').trim())||!!sec.querySelector('.lk button.on,.tchips button.on');
  let on=-1;secs.forEach((sec,i)=>{const d=dolu(sec);sec.classList.toggle('ok',d);const h=sec.querySelector('h3,.kth');
-  if(h&&!sec.querySelector('.tak')){const b=document.createElement('button');b.className='btn link tak';b.dataset.tak=i;b.type='button';b.textContent=d?'✓ Tamam':'Takıldım';h.appendChild(b)}
+  if(h&&!sec.querySelector('.tak')){const b=document.createElement('button');b.className='btn ghost sm tak';b.dataset.tak=i;b.type='button';b.textContent=d?'✓ Tamam':'Takıldım';h.appendChild(b)}
   const tb=sec.querySelector('.tak');if(tb){tb.textContent=d&&S.takAc!==i?'✓ Tamam':'Takıldım';tb.classList.toggle('done',d&&S.takAc!==i)}
   if(!d&&on<0)on=i});
  secs.forEach((sec,i)=>sec.classList.toggle('on',i===on));
@@ -2964,7 +2964,7 @@ function pkOzet(a,y){const o=[];const p=(l,v)=>{if(String(v??'').trim())o.push([
  return o}
 function pkSoru(b){const ad0=b.ad||adOner(b.text),kes=!b.ad||b.ad===adOner(b.text),ad=kes&&b.text.replace(/[.!?]+$/,'').trim().split(/\s+/).length>ad0.split(/\s+/).length?ad0+'…':ad0,q=/[“”"]/.test(ad)?esc(ad):`“${esc(ad)}”`;
  return ({sozel:`${q} ile ilgili ne öğrenmiştin? Kendi cümlenle söyle.`,kavram:`${q} ile ilgili öğrendiğin kavramı kendi cümlenle açıkla ve yeni bir örnek ver.`,kural:`${q}: Kural neydi? Bir şey değişirse ne olur, neden?`,sorun:`${q}: Benzer bir soruyla karşılaşsan ilk adımın ne olurdu?`,tutum:`${q}: Bu konuda bu hafta ne yaptın?`,devinsel:`${q}: Hareketin adımlarını sırayla söyleyebilir misin? Nerede zorlanıyorsun?`,strateji:`${q}: Bu çalışma yolunu bu hafta kullandın mı? İşe yaradı mı?`,elestirel:`${q}: İddia neydi? Ona inanmak için hangi kanıtı isterdin?`})[b.tur]||`${q} ile ilgili ne öğrenmiştin? Kendi cümlenle söyle.`}
-function pkNok(r){const dn=r.dn||{},k=r.list.filter((_,j)=>!dn[j]).length;return `<div class="pknok" aria-hidden="true">${r.list.map((_,j)=>`<i class="${j===r.i&&!r.bitti?'on':dn[j]||r.bitti?'ok':''}"></i>`).join('')}</div>${r.bitti?'':`<div class="pkust"><b>İçerik ${r.i+1} / ${r.list.length}</b><span>yaklaşık ${Math.max(1,k)*2} dakika kaldı</span></div>`}`}
+function pkNok(r){const dn=r.dn||{},k=r.list.filter((_,j)=>!dn[j]).length;return `${r.bitti?'':`<div class="pkust"><b></b><span>yaklaşık ${Math.max(1,k)*2} dakika kaldı</span></div>`}`}
 function pkGit(d){const r=S.rev;if(!r||!r.list||r.bitti)return false;const j=r.i+d;if(j<0||j>=r.list.length)return false;r.i=j;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim=d>0?'in-r':'in-l';return true}
 function tekrar(){
  const r=S.rev;
