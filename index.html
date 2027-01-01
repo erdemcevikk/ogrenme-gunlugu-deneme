@@ -1406,6 +1406,19 @@ html,body{overflow-x:clip}
 .k2ay{font-weight:500;color:var(--mute);font-size:12.5px}
 .k2g .k2a{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pkgb{display:flex;gap:8px}.pkgb .btn{min-width:0}
+
+/* Yer bandı: her ekranda öğrencinin nerede olduğu */
+#ustbar{min-width:0;max-width:100%}
+#ustbar .yband{width:0;min-width:100%}
+.yband{max-width:100%;overflow:hidden;background:#1f2f7a;color:#fff;border-radius:18px;padding:12px 0 11px;margin:0 0 14px}
+.ybyer{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:#aab6ea;padding:0 16px 6px}
+.ybtek{font-size:18px;font-weight:800;padding:0 16px}
+.ybsr{max-width:100%;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px;white-space:nowrap}
+.ybsr::-webkit-scrollbar{display:none}
+.ybsr b{flex:none;font-size:13.5px;font-weight:600;color:#9aa7e0;padding:6px 11px;border-radius:999px}
+.ybsr b.b{color:#6473b8;font-weight:500}
+.ybsr b.e{background:#fff;color:#1f2f7a;font-weight:800}
+.ybsr i{flex:none;font-style:normal;color:#6473b8;font-size:12px}
 /* Ana menü: altta sabit üç sekme */
 #altbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;background:#fff;border-top:1px solid #dde1ea;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(30,40,90,.06)}
 body.altvar #altbar{display:flex}
@@ -1437,7 +1450,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v23';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v24';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1743,7 +1756,7 @@ const KEY='ogrenme-gunlugu-dsurum';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.entries)S={tab:'bugun',part:0,cur:null,draft:{gun:gunIdx(),dersler:[]},entries:[],ar:{cur:null,works:[]},v6:1,v8:1,v9:1,v10:1,v11:1,v12:1,v13:1,ornYok:1,program:[[],[],[],[],[],[],[]],quiz:{i:0,ans:null,score:0},rev:null,msg:'',cal:null,calSel:null,busy:''};
-S.busy='';
+S.basit=0;S.busy='';
 if(!S.kq)S.kq={s:0,i:0,ans:null,score:0};S.gyeni='';S.gok='';S.gokGor=0;
 if(!S.kr)S.kr={i:0,ans:null,sec:'',neden:'',score:0};
 if(!S.v6){S.v6=1;
@@ -2595,10 +2608,23 @@ function evHtml(){
  const ban=S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:'';if(S.gok)S.gokGor=1;
  return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div>${kutu}${mini}${aynaHtml(pzt)}</div>
  <div class="hm-r"><section class="hp hpk"><div class="hdh hb"><b>Bugün yazdıkların${nk?' · '+nk+' kart':''}</b></div>${liste||bos}${nk?baska:''}</section>${yedekUyari()}</div></div>`}
+function bandKart(){try{const L=dkList(),f=S.tfaz||'kart';let x=null;
+ if(f==='kart')x=L[S.tdk||0];else if(f==='yontem')x=dkAday(L)[S.ykart||0];
+ if(x)return {e:x[0],b:x[1]};if(S.dkc){const e=S.entries.find(z=>z.id===S.dkc.eid);const b=e&&e.bilgiler[S.dkc.bi];if(b)return {e,b}}}catch(_){}return null}
+const BANDA=['öğrendiklerini yaz','türünü bul','bir yol seç','o yolla çalış','sonra hatırla'];
 function ustBar(){
- if(!S.profil.ok||S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk'))return '';
- const ev=S.tab==='gunluk'&&!S.gg;
- return ev?'<div class="ustbar"><span class="ubt">Öğrenme günlüğüm</span></div>':''}
+ if(!S.profil.ok||(S.edit&&S.tab==='gunluk'))return '';
+ const SEK={gunluk:S.gg?'Günlüğüm':'Bugün',strateji:'Araçlarım',araclar:'Araçlarım',turler:'Öğrenme türleri',rapor:'Raporlarım',ayarlar:'Ayarlar',kilavuz:'Kullanım kılavuzu'};
+ let adim=-1,ders='',b=null,bitti=false;
+ if(S.rev&&S.rev.list&&S.tab==='gunluk'){adim=4;try{const [eid,bi]=S.rev.list[S.rev.i]||[];const e=S.entries.find(z=>z.id===eid);b=e&&e.bilgiler[bi];ders=b?b.ders:''}catch(_){}}
+ else if(S.tab==='yeni'){const p=S.part||0,f=S.tfaz||'kart';adim=p<2?0:f==='kart'?1:f==='yontem'?2:f==='calis'?3:4;bitti=p>=2&&f==='bitti';
+  try{if(p<2){const d=D();ders=((d.dersler||[])[S.yi||0]||{}).ders||''}else{const c=bandKart();if(c){b=c.b;ders=b.ders}}}catch(_){}}
+ if(adim<0)return `<div class="yband"><div class="ybyer">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</div><div class="ybtek">${SEK[S.tab]||''}</div></div>`;
+ const n=ders?S.entries.filter(e=>e.tarih===TODAY).flatMap(e=>e.bilgiler).filter(x=>!x.alt&&x.ders===ders).length:0;
+ const tek=b&&b.tek&&T(b.tek);
+ const ad=[n?n+' tane yazdın':'yazdın',b&&b.tur?(TURAD[b.tur]||'').toLocaleLowerCase('tr-TR'):'',tek?tek.k:'','çalıştın'];
+ const akt=bitti?5:adim;
+ return `<div class="yband"><div class="ybyer"><span>${esc(ders||'Öğrenme günlüğü')}${adim===4&&S.tab!=='yeni'?'':' · '+trDate(TODAY,{day:'numeric',month:'long'})}</span><span>${bitti?'':(adim+1)+' / 5'}</span></div><div class="ybsr" role="list" aria-label="Akış">${BANDA.map((a,j)=>{const c=j<akt&&!(bitti&&j===4)?'b':j===akt?'e':'';const t=c==='b'&&ad[j]?ad[j]:a;return `${j?'<i aria-hidden="true">›</i>':''}<b role="listitem" class="${c}" ${c==='e'?'aria-current="step"':''}>${esc(t)}</b>`}).join('')}</div></div>`}
 function altBar(){ if(!S.profil.ok||S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk')){document.body.classList.remove('altvar');return ''} document.body.classList.add('altvar'); const cOn=!!S.more||(S.tab!=='gunluk'),bOn=!cOn&&!S.gg,gOn=!cOn&&!!S.gg; const ev='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>',gn='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'; const it=(at,ik,ad,on)=>`<button class="altb${on?' on':''}" ${at} ${on?'aria-current="page"':''}>${ik}<span>${ad}</span></button>`; return it('data-alt="bugun"',ev,'Bugün',bOn)+it('data-alt="gunlugum"',gn,'Günlüğüm',gOn)+it('data-more aria-expanded="'+(!!S.more)+'"',CANTA,'Çantam',cOn)}
 const CANTA='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1"/><rect x="4.5" y="6" width="15" height="15" rx="4"/><path d="M8.5 13h7v4h-7z"/></svg>';
 function gunluk(){
@@ -3353,15 +3379,15 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
  <section class="card gzsil"><h3>Bu cihazdaki bütün verilerimi sil</h3><p>Kayıtların, kartların, çalışmaların, planın, öz değerlendirmelerin ve bilgilerin bu tarayıcıdan silinir. Bu işlem geri alınamaz; önce yedek indirmek isteyebilirsin.</p>
   ${S.silq?`<div class="okbanner warn">Emin misin? Bütün verilerin silinecek. <button class="btn sm danger" data-hepsinisil="evet">Evet, hepsini sil</button> <button class="btn ghost sm" data-hepsinisil="hayir">Vazgeç</button></div>`:'<button class="btn ghost" data-hepsinisil>Bütün verilerimi sil</button>'}</section></div>`}
 function basitHtml(){const o=(on,ad,ac)=>`<button class="gso${on?' on':''}" ${on?'aria-pressed="true" disabled':'data-basit aria-pressed="false"'}><span class="gsr" aria-hidden="true"></span><span><b>${ad}</b><small>${ac}</small></span></button>`;return `<div class="card" id="basit"><h2>Ne kadarını göreyim?</h2><p class="lead" style="font-size:15px">Uygulamanın ne kadarını göreceğini seç. İstediğin zaman değiştirebilirsin; kayıtların silinmez.</p><div class="gsec">${o(!!S.basit,'Sade','Yalnızca asıl iş görünür: yaz, türünü seç ve pekiştir. Günlük iş 5–10 dakika sürer. 5–8. sınıf için önerilir.')}${o(!S.basit,'Ayrıntılı','Haftalık plan, öğrenme araçları, raporlar, öz değerlendirme ve hedefler de görünür. Lise, üniversite ve yetişkin seçildiğinde sekiz türün tamamı tür ekranında doğrudan açılır.')}</div>${S.bmsg==='on'?'<p class="okmsg">✓ Sade görünüm açık</p>':S.bmsg==='off'?'<p class="okmsg">✓ Ayrıntılı görünüm açık</p>':''}</div>`}
-const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Sade ya da ayrıntılı görünüm, yazı boyutu, renk','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim'],['deneme','Deneme kaydım','Neler kaydedildi, dosyayı al','aristat']];
+const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, yazı tipi','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim'],['deneme','Deneme kaydım','Neler kaydedildi, dosyayı al','aristat']];
 function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
- if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${sinAd(P.sinif)} · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda',deneme:S.dkay?(dkAcik()?'Kayıt açık':'Kayıt kapalı'):''};
+ if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${sinAd(P.sinif)} · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:({mavi:'Mavi',mor:'Mor',deniz:'Deniz',kiremit:'Kiremit',grafit:'Grafit'})[(S.gor||{}).renk]||'Mavi tema',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda',deneme:S.dkay?(dkAcik()?'Kayıt açık':'Kayıt kapalı'):''};
   return `<h2 class="page-h">Ayarlar</h2><p class="lead arana-l">Bütün ayarlar yalnızca bu cihazda geçerlidir.</p><div class="arana">${AYK.filter(z=>z[0]!=='deneme'||S.dkay).map(([id,l,d,ic])=>`<button class="arak" data-atab="${id}"><span class="araki">${ico(ic)}</span><span class="arakm"><b>${l}</b><span>${d}</span><small class="${id==='yedek'&&!S.sonYedek?'uyar':''}">${dur[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
  const x=AYK.find(z=>z[0]===at)||AYK[0];
  const ust=`<div class="arust"><button class="btn link geri" data-atab="ana">Ayarlar</button></div><h2 class="page-h">${x[1]}</h2>`;
  if(at==='hakkinda')return ust+gizlilik();
  if(at==='deneme')return ust+dkAyar();
- if(at==='gorunum')return ust+`<div class="aset">${basitHtml()}${gorHtml()}</div>`;
+ if(at==='gorunum')return ust+`<div class="aset">${gorHtml()}</div>`;
  if(at==='yedek')return ust+`<div class="aset">${yedekHtml()}</div>`;
  if(at==='program'){const dn=S.denprog,bos=!S.program.flat().length;return (dn?'':ust)+(dn?`<div class="dnbaner"><h2>Kendi ders programın</h2><p>Her günün derslerini sırasıyla gir; uygulama her gün o günün derslerini sana hazır getirir.</p></div>`:'')+`<div class="card">${programBody()}</div>${dn?'':okulTatilKart()}`+(dn?`<div class="dnbit"><button class="btn" data-progtamam>${bos?'Şimdilik geç, günlüğüme git':'Programım hazır, günlüğüme git ›'}</button><p class="note">Programını sonra da Ayarlar › Bilgilerim › Haftalık ders programı bölümünden değiştirebilirsin.</p></div>`:'')}
  return ust+` <div class="card">${profilForm()}
@@ -4008,7 +4034,7 @@ function wizard(){const n=WIZ.length+2,i=Math.max(0,Math.min(n-1,S.wiz||0));
   <div class="wznav"><button class="btn ghost" data-wizgit="${i-1}" ${i===0?'disabled':''}>‹ Geri</button><div class="wzdots" role="tablist">${Array.from({length:n},(_,k)=>`<button class="${k===i?'on':''}" data-wizgit="${k}" aria-label="${k+1}. sayfa" aria-current="${k===i}"></button>`).join('')}</div>${i<n-1?`<button class="btn" data-wizgit="${i+1}">${i===0?'Başla':'İleri'} ›</button>`:'<button class="btn" data-wizend="yeni">Bitir</button>'}</div></div></div>`}
 const wzEl=document.createElement('div');document.body.appendChild(wzEl);
 const YPX={};
-function gvBar(L,ak,oran){if(L===YAZAD||L===YAZB){const M=L===YAZAD?[0,0,1,1,2]:[0,0,1,2];if(L[ak]==='Yaz')oran=oran;else if(L[ak]==='Dersler')oran=Math.min(oran??20,30);ak=M[ak];L=['Yaz','Türünü seç','Bitti']}return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
+function gvBar(L,ak,oran){if(L===YAZAD||L===YAZB)return '';if(0){const M=L===YAZAD?[0,0,1,1,2]:[0,0,1,2];if(L[ak]==='Yaz')oran=oran;else if(L[ak]==='Dersler')oran=Math.min(oran??20,30);ak=M[ak];L=['Yaz','Türünü seç','Bitti']}return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
 function ynav(pv,nx){const b=(x,c)=>x?`<button class="ynv ${c}" ${x[1]}>${c==='pv'?'‹ ':''}<span>${c==='pv'?'Önceki':'Sonraki'}:</span> ${x[0]}${c==='nx'?' ›':''}</button>`:'<span></span>';return `<div class="ynavr" role="navigation" aria-label="Adımlar arasında geç">${b(pv,'pv')}${b(nx,'nx')}</div>`}
 function gorev({bar='',baslik='',alt='',yp='',govde='',geri='',ana='',ust=''}){return `${ust}<div class="gv">${bar}${baslik?`<header class="gvh"><div><h2>${baslik}</h2>${alt?`<p class="gvalt">${alt}</p>`:''}</div>${yp?`<button class="qbtn" data-yp="${yp}" aria-label="Yardım: ${String(baslik).replace(/<[^>]*>|"/g,'')}" title="Yardım">?</button>`:''}</header>`:''}<div class="gvb">${govde}</div>${geri||ana?`<div class="gvf"><div>${geri}</div><div>${ana}</div></div>`:''}</div>`}
 function kartKutu(b,ek=''){const c=b.tur?TURRENK[b.tur]:'#c3cadb';return `<div class="dkbilgi pkkart" style="--tc:${c}"><div class="dkmeta">Senin kartın${b.tur?` · <b style="color:${c}">${TURTAKMA[b.tur]}</b>`:''}${b.ders?` · ${esc(b.ders)}`:''}</div><p class="dktx">${esc(b.text)}</p>${ek}</div>`}
@@ -4036,7 +4062,7 @@ function render(){
  if(S.edDon&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){edBackS();S.toast='✓ Kartın güncellendi.';window.scrollTo(0,0)}
  gorUygula();document.body.className=document.body.className.replace(/\bt-\S+/g,'').trim()+' t-'+S.tab;renderTabs();
  if(S.basit&&['strateji','araclar','rapor'].includes(S.tab))S.tab='gunluk';if(S.tab==='bugun')S.tab='gunluk';
- $('#view').innerHTML=(S.tab==='yeni'&&S.edDon&&S.tfaz==='calis'?'<div class="ebkw"><button class="btn link ebk geri" data-edback>Kaydı düzenle</button></div>':'')+({yeni,gunluk:ana,strateji,araclar,turler,rapor,ayarlar,kilavuz}[S.tab]||ana)();{let o=document.getElementById('dkovw');if(!o){o=document.createElement('div');o.id='dkovw';document.body.appendChild(o)}o.innerHTML=dkOvHtml();const v=document.getElementById('view');if(dkAcik()&&!v.querySelector('.dkban'))v.insertAdjacentHTML('afterbegin',dkBan())}$('#ustbar').innerHTML=ustBar();$('#altbar').innerHTML=altBar();
+ $('#view').innerHTML=(S.tab==='yeni'&&S.edDon&&S.tfaz==='calis'?'<div class="ebkw"><button class="btn link ebk geri" data-edback>Kaydı düzenle</button></div>':'')+({yeni,gunluk:ana,strateji,araclar,turler,rapor,ayarlar,kilavuz}[S.tab]||ana)();{let o=document.getElementById('dkovw');if(!o){o=document.createElement('div');o.id='dkovw';document.body.appendChild(o)}o.innerHTML=dkOvHtml();const v=document.getElementById('view');if(dkAcik()&&!v.querySelector('.dkban'))v.insertAdjacentHTML('afterbegin',dkBan())}$('#ustbar').innerHTML=ustBar();{const r=document.querySelector('.ybsr'),e=r&&r.querySelector('.e');if(e)r.scrollLeft=e.offsetLeft-r.clientWidth/2+e.offsetWidth/2}$('#altbar').innerHTML=altBar();
  $('#kim').innerHTML=kimHtml();{const u=$('#ustik');if(u&&0)u.innerHTML=`${yukVar()?`<button class="ustb" ${YUKP&&yukOrtam()!=='uygulamaici'?'data-yukle':'data-yukac'} aria-label="Uygulamayı yükle"><span aria-hidden="true">${ico('yukle')}</span><small>Yükle</small></button>`:''}<button class="ustb" data-wiz aria-label="Kullanım kılavuzu" ${S.tab==='kilavuz'?'aria-current="page"':''}><span aria-hidden="true">${ico('yardim')}</span><small>Kılavuz</small></button>`}{const y=$('#yukside');if(y)y.innerHTML=yukVar()?'<button class="btn link help" data-yukac>📲 Uygulamayı yükle</button>':''}
  $('#pomoMini').innerHTML=pomoMini();
  wzEl.innerHTML=S.wiz!=null?wizard():'';
