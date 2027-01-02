@@ -1454,6 +1454,8 @@ button.gyr{cursor:pointer}
 .hk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
 .hk h3{margin:0 0 4px;font-size:17px}.hk p{margin:0 0 12px;color:var(--muted,#5b6474);font-size:14.5px;line-height:1.5}
 .hkb{width:100%;justify-content:center;min-height:46px;font-weight:700}
+.yilk{border:2px solid #f0c27a;background:#fffaf1}
+.kyac{margin:10px auto 0;display:block}.kyform{margin-top:12px;border:1.5px dashed #b9c2e8;border-radius:14px;padding:12px 14px;background:#f7f8fe}.kyform h4{margin:0 0 6px}.kyform .row{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .hkz{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;min-height:40px;cursor:pointer}
 .hayna{margin:2px 4px 0;text-align:center;color:var(--muted,#5b6474);font-size:14px}
 .hdet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}.hdet summary{cursor:pointer;font-weight:700;color:#24369a;min-height:32px}
@@ -1510,7 +1512,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v34';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v35';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1761,6 +1763,7 @@ const TEK=[
 const lines=v=>(v||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const ILISKI=['oluşur','örnektir','türüdür','parçasıdır','olabilir','içerir','sağlar','gerektirir','ile ölçülür','karşıtıdır'];
 const T=id=>TEK.find(t=>t.id===id);
+function kyolYukle(){(S.kyol||[]).forEach(y=>{if(T(y.id))return;TEK.push({id:y.id,kendi:1,tur:y.tur==='sozel'?'':y.tur,k:y.k,ad:'Kendi yolum',d:'Bu yolu sen yazdın.',a:y.a,og:'kendi yolum “'+y.k+'” ile',tool:'f',f:y.a.map((st,i)=>['a'+i,st,1])})})}
 
 let uid=0;const nid=()=>'k'+Date.now().toString(36)+(uid++);
 const kart=(ad,text,sec)=>({id:nid(),ad,text,sec:!!sec,tur:'',gorev:'',tek:'',urun:{},bitti:false,yz:null});
@@ -2162,7 +2165,7 @@ const TURIK={kavram:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.
 const turIk=id=>`<span class="dkik" style="--tc:${id==='?'?'#9aa3b5':TURRENK[id]}" aria-hidden="true"><svg viewBox="0 0 24 24">${TURIK[id]}</svg></span>`;
 let dkT=null,swX=null,swEat=false;
 function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih))}
-function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
+function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur),KY=L.filter(t=>t.kendi),B=L.filter(t=>!t.kendi);const Y=[...B.filter(t=>t.all),...B.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')];return [...Y.slice(0,1),...KY.slice(-1),...Y.slice(1)].slice(0,3)}
 function yontemDiger(tur){const Y=yontemFor(tur),L=TEK.filter(t=>(tur==='sozel'?!t.tur:t.tur===tur)&&!Y.includes(t));return [...L.filter(t=>!t.last),...L.filter(t=>t.last)]}
 function dkAday(L){const P={kavram:0,kural:1,sozel:9};return L.filter(([,b])=>b.tur&&yontemFor(b.tur).length).sort((x,y)=>(P[x[1].tur]??5)-(P[y[1].tur]??5))}
 function urunDolu(u){return Object.values(u||{}).some(v=>typeof v==='string'?v.replace(/^Neden\s*$/,'').trim().length>0:v&&typeof v==='object'?JSON.stringify(v).replace(/"[a-z0-9]+":/gi,'').replace(/[^\p{L}]/gu,'').length>0:false)}
@@ -2232,7 +2235,7 @@ function p2(){
   const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y0=yontemFor(b.tur),YD=yontemDiger(b.tur),Y=[...Y0,...YD];
   const m=S.ydk=(S.ydk==null||S.ydk<0)?-1:Math.min(S.ydk,Y.length-1),t=m>=0?Y[m]:null,acik=S.ymore||m>=Y0.length,ne=x=>YNE[x.id]||['','',''];
   const no=L.findIndex(([e2,b2])=>e2===e&&b2===b)+1,cum=esc(b.text.trim())+(/[.!?…]$/.test(b.text.trim())?'':'.');
-  const og=x=>TOGREN[x.id]||x.k.toLocaleLowerCase('tr')+' tekniğiyle';
+  const og=x=>x.og||TOGREN[x.id]||x.k.toLocaleLowerCase('tr')+' tekniğiyle';
   const op=(x,j)=>`${j===Y0.length?`<p class="ydh">Diğer teknikler <button class="btn link" data-ymore="0">Gizle</button></p>`:''}<button class="dkop dkop2 yop ${j===m?'on':''}" data-ysec="${j}" role="radio" aria-checked="${j===m}" style="--tc:var(--blue)"><span class="dkrad" aria-hidden="true"></span><span class="dkot"><b>…${og(x)} öğrenirim.</b><span class="dkex">${esc(x.k)}${j===0?' <span class="ytag">Önerilen</span>':''}</span></span></button>`;
   let oku='';if(t){const [z,u,d]=ne(t);oku=`<p class="dkfb dkoku ykoku"><small>✓ Okuyunca</small>Bunu öğrenmek için ${TBAG[b.tur]} <b>Bunu en iyi ${og(t)} öğrenirim.</b><span class="dkad">Bunun için <b>“${esc(t.k)}”</b> tekniğini kullanacaksın.${u?` Sonunda elinde: ${u.charAt(0).toLocaleLowerCase('tr')+u.slice(1)}`:''}${d?` Yaklaşık ${d} dakika.`:''}</span></p>`}
   const govde=`<div class="ykwrap"><div class="dkcard dksq ${anim}">
@@ -2244,6 +2247,7 @@ function p2(){
    </div>
    ${oku}${t&&ndGoster(t,e,bi)?ndKutu():''}
    ${YD.length&&!acik?`<button class="btn dkdg3 ymore" data-ymore aria-expanded="false">Başka bir yol seç (${YD.length} yol daha) ›</button>`:''}
+    ${S.kyolAc?`<div class="kyform"><h4>Kendi yolun</h4><label for="ky-ad">Yolunun adı</label><input type="text" id="ky-ad" maxlength="40" placeholder="ör. Kardeşime anlatırım"><label for="ky-adim">Adımları (her satıra bir adım)</label><textarea id="ky-adim" rows="3" placeholder="ör. Konuyu kardeşime anlatırım&#10;Sorduğu soruyu yazarım"></textarea>${S.kymsg?`<p class="badmsg">${esc(S.kymsg)}</p>`:''}<div class="row"><button class="btn ghost sm" data-kyolac="0">Vazgeç</button><button class="btn sm" data-kyolkay="${esc(b.tur)}">Yolumu kaydet</button></div></div>`:'<button class="btn ghost sm kyac" data-kyolac="1">+ Kendi yolumu yaz</button>'}
   </div></div>
   ${A.length>1?`<p class="dkk"><button class="btn link ileri" data-ykart>Başka bir içerikle çalış</button></p>`:''}`;
   return gorev({bar,baslik:'Bunu nasıl çalışmak istersin?',alt:'İsteğe bağlı, 3–5 dakika.',govde:`<p class="ytg"><button class="btn link geri" data-tgeri="${e.id}|${bi}">Türünü değiştir</button></p>`+govde,
@@ -2276,7 +2280,7 @@ function kartYol(L,k){const hepsi=L.every(x=>x.bitti),cur=hepsi?4:k.bitti?4:asam
  const Y=[['Bir kart seç','Soldaki desteden'],['Türünü bul','Hangi tür içerik?'],['Yöntem seç','Bunu nasıl çalışmak istersin?'],['Uygula','Kendin yaz'],['Günlüğüne kaydet','Bütün içerikler hazır olunca']];
  return `<ol class="kyol" aria-label="Adımlar">${Y.map(([b,s],i)=>`<li class="${i<cur||(i===4&&false)?'d':''} ${i===cur?'on':''}" ${i===cur?'aria-current="step"':''}><b>${i+1}. ${b}</b><span>${s}</span></li>`).join('')}</ol>`}
 function nereye(){const t=[1,7,30].map(n=>trDate(addDays(TODAY,n),{day:'numeric',month:'long'}));
- return `<div class="nereye"><div><b>1</b><span><b>Şimdi:</b> içerik “Hazır” olarak bekliyor.</span></div><div><b>2</b><span><b>Kaydedince:</b> Öğrenme günlüğüm › Takvim ve kayıtlarım’da <b>${trDate(D().tarih||TODAY,{day:'numeric',month:'long'})}</b> gününün altında görünür; türü, yöntemi ve çalışmanla birlikte. Öğrenme günlüğüm’de dönem, ders ve takvimle süzerek bulursun; oradan düzenleyebilirsin.</span></div><div><b>3</b><span><b>Hatırlama:</b> ilk hatırlama ${t[0]}. Sonrası, içeriğin ne kadar oturduğuna göre ayarlanır: zorlandıkça sık, oturdukça seyrek gelir.</span></div></div>`}
+ return `<div class="nereye"><div><b>1</b><span><b>Şimdi:</b> içerik “Hazır” olarak bekliyor.</span></div><div><b>2</b><span><b>Kaydedince:</b> Öğrenme günlüğüm › Takvim ve kayıtlarım’da <b>${trDate(D().tarih||TODAY,{day:'numeric',month:'long'})}</b> gününün altında görünür; türü, yöntemi ve çalışmanla birlikte. Öğrenme günlüğüm’de dönem, ders ve takvimle süzerek bulursun; oradan düzenleyebilirsin.</span></div><div><b>3</b><span><b>Hatırlama:</b> ilk hatırlama ${t[0]}. Sonra 1 hafta ve 1 ay sonra gelir. Hatırlamazsan ertesi gün yeniden gelir.</span></div></div>`}
 function kartHazir(k,L){const n=L.find(z=>!z.bitti);
  return `<div class="verdict ok"><h3>✓ “${esc(k.ad||adOner(k.text))}” kartı hazır</h3><p>Bu içerikle ne olacak?</p>${nereye()}<div class="row">${n?`<button class="btn" data-cur="${n.id}">Sıradaki içeriğe geç: ${esc(n.ad||adOner(n.text))}</button>`:''}<button class="btn ghost" data-geri="2">Çalışmamı düzenle</button></div></div>`}
 function kartBuyuk(k){
@@ -2617,7 +2621,7 @@ const kWorks=(e,bi)=>S.ar.works.filter(w=>w.kart&&w.kart.eid===e.id&&w.kart.bi==
 const yarin=()=>addDays(TODAY,1);
 function kDurum(e,b,bi){const W=kWorks(e,bi),t=T(b.tek),p=PK(e,b),L=p.log||[];
  const cl=W.length?`<i class="ok">✓ ${esc(arAd(W[0]))}</i>`:t&&urunDolu(b.urun||{})?`<i class="ok">✓ ${esc(t.k)}</i>`:'<i class="no">○ Nasıl öğreneceğini seç (isteğe bağlı)</i>';
- const pk=p.next<=TODAY?'<i class="due">↻ Hatırlama zamanı</i>':L.length?`<i class="ok">✓ Hatırlandı</i><i>Sonraki: ${p.next===yarin()?'yarın':trDate(p.next,{day:'numeric',month:'long'})}</i>`:`<i>⏱ İlk hatırlama: ${p.next===yarin()?'yarın':trDate(p.next,{day:'numeric',month:'long'})}</i>`;
+ const pk=p.next<=TODAY?'<i class="due">↻ Hatırlama zamanı</i>':L.length?`<i class="ok">✓ Hatırlandı</i><i>Sonraki: ${p.next===yarin()?'yarın':pkTarih(p.next)}</i>`:`<i>⏱ İlk hatırlama: ${p.next===yarin()?'yarın':trDate(p.next,{day:'numeric',month:'long'})}</i>`;
  return cl+pk}
 function kart2(e,b,bi){if(b.alt)return '';const be=bekler(b),c=be?'var(--warn)':TURRENK[b.tur]||'#9aa3b5',ad=esc(b.text),nay=ayrOf(e,bi).length,p=PK(e,b),due=p.next<=TODAY;
  const tr=d=>d===yarin()?'yarın':trDate(d,{day:'numeric',month:'long'});
@@ -2677,7 +2681,7 @@ function evHtml(){
  const iki2=`${YC.length} içerik çalışılacak · ${DU.length} içerik hatırlanacak`;
  const b2=DU.length?'<button class="btn ghost hkb" data-trdue data-tumu>Hatırlamaya başla</button>':YC.length?`<button class="btn ghost hkb" data-kyon="${YC[0][0].id}|${YC[0][2]}">Çalışmaya başla</button>`:czm?'<button class="btn ghost hkb" data-czgit>Zamanımı değiştir</button>':'<button class="btn ghost hkb" data-czgit>Zamanımı belirle</button>';
  const ayna=czmAyna(pzt)||aynaCumle(pzt)||'';
- return `<div class="hm2">${yukBand()}${yedekHat()}${ban}<section class="hk"><h3>Bugün yazdıklarım</h3><p>${bir}</p>${b1}</section><section class="hk"><h3>Çalışma zamanım</h3><p>${iki}<br>${iki2}</p>${b2}${(DU.length||YC.length)?`<button class="hkz" data-czgit>${czm&&czm.gun&&czm.gun.length?'Zamanımı değiştir':'Zamanımı belirle'} ›</button>`:''}</section>${ayna?`<p class="hayna">${ayna}</p>`:''}${nk?`<details class="hdet"><summary>Bugün yazdıklarını gör</summary>${liste}</details>`:''}${yedekUyari()}</div>`}
+ return `<div class="hm2">${yukBand()}${yedekIlk()||yedekHat()}${ban}<section class="hk"><h3>Bugün yazdıklarım</h3><p>${bir}</p>${b1}</section><section class="hk"><h3>Çalışma zamanım</h3><p>${iki}<br>${iki2}</p>${b2}${(DU.length||YC.length)?`<button class="hkz" data-czgit>${czm&&czm.gun&&czm.gun.length?'Zamanımı değiştir':'Zamanımı belirle'} ›</button>`:''}</section>${ayna?`<p class="hayna">${ayna}</p>`:''}${nk?`<details class="hdet"><summary>Bugün yazdıklarını gör</summary>${liste}</details>`:''}${yedekUyari()}</div>`}
 function bandKart(){try{const L=dkList(),f=S.tfaz||'kart';let x=null;
  if(f==='kart')x=L[S.tdk||0];else if(f==='yontem')x=dkAday(L)[S.ykart||0];
  if(x)return {e:x[0],b:x[1]};if(S.dkc){const e=S.entries.find(z=>z.id===S.dkc.eid);const b=e&&e.bilgiler[S.dkc.bi];if(b)return {e,b}}}catch(_){}return null}
@@ -2687,7 +2691,9 @@ function akisAc(){const f=document.querySelector('#ustbar .ybflow'),gy=document.
  if(k&&k!==AKSON){const v=document.getElementById('view'),hedef=f?v:gy.querySelector('.gyi');if(hedef){hedef.classList.remove('kacil');void hedef.offsetWidth;hedef.classList.add('kacil');setTimeout(()=>hedef.classList.remove('kacil'),700)}}AKSON=k}
 function ustBar(){
  if(!S.profil.ok)return '';
- if(S.edit&&S.tab==='gunluk')return `<div class="yband"><div class="ybyer">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</div><div class="ybtek">İçeriği düzenle</div></div>`;
+ if(S.edit&&S.tab==='gunluk'){const A=+S.edAdim||0,EA=['metni düzelt','türü','yolu'];let k=null;try{k=editCard()}catch(_){}
+  if(S.edders)return `<div class="yband"><div class="ybyer">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</div><div class="ybtek">Dersi düzenle</div></div>`;
+  return `<div class="yband ybflow" data-ak="e${A}"><div class="ybyer"><span>İçeriği düzenle${k?' · '+esc(k.ders):''}</span><span>${A+1} / 3</span></div><div class="ybsr" role="list" aria-label="Akış">${EA.map((a,j)=>{const c=j<A?'b':j===A?'e':'';return `${j?'<i aria-hidden="true">›</i>':''}<b role="listitem" class="${c}" ${c==='e'?'aria-current="step"':''}>${esc(a)}</b>`}).join('')}</div><div class="ybdil" aria-hidden="true"></div></div>`}
  const SEK={gunluk:S.gg?'Günlüğüm':'Bugün',strateji:'Araçlarım',araclar:'Araçlarım',turler:'Öğrenme türleri',rapor:'Raporlarım',ayarlar:S.atab==='zaman'?'Çalışma zamanım':'Ayarlar',kilavuz:'Kullanım kılavuzu'};
  let adim=-1,ders='',b=null,bitti=false;
  if(S.rev&&S.rev.list&&S.tab==='gunluk'){const r=S.rev;if(r.bitti)return `<div class="yband"><div class="ybyer">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</div><div class="ybtek">Hatırlama</div></div>`;
@@ -2763,7 +2769,7 @@ function gKart(e,b,bi,durum){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>
  <div class="row" style="margin-top:8px">${bekler(b)?`<button class="btn sm" data-tgit="${e.id}">Türünü seç</button>`:''}<button class="btn ${bekler(b)?'ghost ':''}sm" data-edit="${e.id}|${bi}">Düzenle</button><button class="btn ghost sm" data-trone="${e.id}|${bi}">Bunu hatırla</button><button class="btn ghost sm" data-trgo="${esc(b.ders)}|${esc(kn)}">Bu konuyu hatırla</button></div>${kartAraclar(e,b,bi)}</details>`}
 function kartAraclar(e,b,bi){const W=S.ar.works.filter(w=>w.kart&&w.kart.eid===e.id&&w.kart.bi===bi);
  return `<div class="kartarac"><span class="note">Bu içerik için çalışma aracı:</span>${W.map(w=>`<button class="btn link" data-woopen="${w.id}">${esc(arAd(w))}</button>`).join('')}${(ARKART[b.tur]||['harita']).filter(id=>!W.some(w=>w.tool===id)).map(id=>`<button class="chip sm" data-karac="${e.id}|${bi}|${id}">+ ${AR(id).ad}</button>`).join('')}</div>`}
-function edBackS(){const [eid,bi]=String(S.edDon||'').split('|'),e=S.entries.find(z=>z.id===eid);S.edDon=null;S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null;if(e&&e.bilgiler[+bi]){S.edit={eid,bi:+bi};S.editBak=JSON.stringify(e);S.edders=0;S.editSil=0}S.tab='gunluk';S.yp=null}
+function edBackS(){const [eid,bi]=String(S.edDon||'').split('|'),e=S.entries.find(z=>z.id===eid);S.edDon=null;S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null;if(e&&e.bilgiler[+bi]){(S.edAdim=0,S.edit={eid,bi:+bi});S.editBak=JSON.stringify(e);S.edders=0;S.editSil=0}S.tab='gunluk';S.yp=null}
 function edBack(){edBackS();top();render()}
 function editView(){const e=editEntry(),k=editCard(),x=e.dersler.find(z=>z.ders===k.ders)||{},key=e.id+'|'+S.edit.bi;
  if(S.edders)return edDersView(e,k,x);
@@ -2775,16 +2781,24 @@ function editView(){const e=editEntry(),k=editCard(),x=e.dersler.find(z=>z.ders=
   +(tk?row('Cevaplarım',k.bitti?`<b>${dolu} alan dolu</b>`:'<i>Yarım kaldı</i>',`<button class="btn link erb ileri" data-edgit="cal">${k.bitti?'Düzelt':'Devam et'}</button>`)+(dolu?`<details class="ecev" open><summary>Yazdıklarım</summary><div class="ecevb">${urunDetay(k)}</div></details>`:''):'');
  const h=x.hedef||{},hv=['kosul','neyi','dav','olcut'].some(f=>(h[f]||'').trim()),oz=[x.konu?`<b>Konu:</b> ${esc(x.konu)}`:'',x.unite?`<b>Ünite:</b> ${esc(x.unite)}`:''].filter(Boolean).join(' · ')||'<b>Konu:</b> <i>yazılmadı</i>',
   oz2=`<b>Hedef:</b> ${hv?'var':'<i>yok</i>'} · <b>Derste neler yaptın:</b> ${(x.akis||[]).length?x.akis.length+' bölüm':'<i>yazılmadı</i>'}`;
- const govde=`<section class="card ecard"><h3 class="eh3">Bu içerik</h3>
-   <label for="eb-ad">İçerik adı</label><input type="text" id="eb-ad" data-eb="ad" value="${esc(k.ad||'')}" maxlength="60">
-   <label for="eb-text">Öğrendiğim içerik</label><textarea id="eb-text" data-eb="text" rows="3">${esc(k.text)}</textarea>
-   <div class="erows">${rows}</div></section>
+ const A=+S.edAdim||0;
+ const silw=`<div class="edelw">${S.editSil?`<div class="edelq" role="alert"><p>İçerik ve onunla yaptığın çalışma silinecek. Emin misin?</p><div class="row"><button class="btn ghost" data-editdelx>Vazgeç</button><button class="btn edelb" data-editdel>Evet, sil</button></div></div>`:'<button class="btn ghost sm edel" data-editdel>Bu içeriği sil</button>'}</div>`;
+ const msg=S.msg?`<p class="badmsg" style="margin-top:12px">${esc(S.msg)}</p>`:'';
+ const rTur=row('Türü',k.tur?`<span class="etag" style="--tc:${TURRENK[k.tur]}">${TURTAKMA[k.tur]}</span>`:k.emin?'Emin değilim':'<i>Henüz seçilmedi</i>',`<button class="btn ghost sm erb" data-edgit="tur">${k.tur||k.emin?'Değiştir':'Seç'}</button>`);
+ const rYol=(yon?row('Yolu',tk?`<b>${esc(tk.k)}</b>`:'<i>Henüz seçilmedi</i>',`<button class="btn ghost sm erb" data-edgit="yon">${tk?'Değiştir':'Seç'}</button>`):'<p class="note">Yol seçmek için önce içeriğin türünü seç.</p>')
+  +(tk?row('Cevaplarım',k.bitti?`<b>${dolu} alan dolu</b>`:'<i>Yarım kaldı</i>',`<button class="btn ghost sm erb" data-edgit="cal">${k.bitti?'Düzelt':'Devam et'}</button>`)+(dolu?`<details class="ecev" open><summary>Yazdıklarım</summary><div class="ecevb">${urunDetay(k)}</div></details>`:''):'');
+ const G=[
+  [`<section class="card ecard"><label for="eb-ad">İçerik adı</label><input type="text" id="eb-ad" data-eb="ad" value="${esc(k.ad||'')}" maxlength="60">
+   <label for="eb-text">Öğrendiğim içerik</label><textarea id="eb-text" data-eb="text" rows="3">${esc(k.text)}</textarea></section>
   <section class="card eders"><div class="edh"><h3 class="eh3">${esc(k.ders)} dersi</h3><span class="note">bütün içerikler için ortak</span></div>
    <p class="edoz2">${oz}<br>${oz2}</p>
-   <button class="erow erowb" data-edders><span class="erl">Konu, hedef ve derste yaptıklarını düzenle</span><span class="erb">Aç ›</span></button></section>
-  ${S.msg?`<p class="badmsg" style="margin-top:12px">${esc(S.msg)}</p>`:''}
-  <div class="edelw">${S.editSil?`<div class="edelq" role="alert"><p>İçerik ve onunla yaptığın çalışma silinecek. Emin misin?</p><div class="row"><button class="btn ghost" data-editdelx>Vazgeç</button><button class="btn edelb" data-editdel>Evet, sil</button></div></div>`:'<button class="btn link edel" data-editdel>Bu içeriği sil</button>'}</div>`;
- return gorev({ust,baslik:'Kaydı düzenle',alt:`${trDate(e.tarih)} · ${esc(k.ders)}`,yp:'duz',govde,geri:'<button class="btn ghost" data-editcancel>Vazgeç</button>',ana:'<button class="btn" data-editend>Kaydet</button>'})}
+   <button class="erow erowb" data-edders><span class="erl">Konu, hedef ve derste yaptıklarını düzenle</span><span class="erb">Aç ›</span></button></section>${msg}${silw}`,'İçeriğini düzelt','Metni ve adını değiştirebilirsin.'],
+  [`<section class="card ecard"><div class="erows">${rTur}</div><p class="note" style="margin:10px 0 0">Türü değiştirmek istemiyorsan İleri’ye dokun.</p></section>`,'Türü değişsin mi?','Değiştirmezsen olduğu gibi kalır.'],
+  [`<section class="card ecard"><div class="erows">${rYol}</div><p class="note" style="margin:10px 0 0">Yeni bir yol seçersen eski çalışman da günlüğünde kalır.</p></section>`,'Yolu değişsin mi?','Değiştirmezsen olduğu gibi kalır.']];
+ const [govde,bas,alt0]=G[A];
+ const geri=A?`<button class="btn ghost" data-edadim="${A-1}">‹ Geri</button>`:'<button class="btn ghost" data-editcancel>Vazgeç</button>';
+ const ana=A<2?`<button class="btn" data-edadim="${A+1}">İleri ›</button>`:'<button class="btn" data-editend>Kaydet</button>';
+ return gorev({ust,baslik:bas,alt:`${alt0} · ${trDate(e.tarih)} · ${esc(k.ders)}`,yp:'duz',govde,geri,ana})}
 function edDersView(e,k,x){const h=x.hedef||{},cm=hCumle(h),f=(id,kk,lb,ph)=>`<div><label for="${id}">${lb}</label><input type="text" id="${id}" data-eh="${kk}" value="${esc(h[kk]||'')}" placeholder="${ph}"></div>`;
  const govde=`<p class="ednote">Buradaki değişiklikler bu kayıttaki bütün ${esc(k.ders)} içeriklerine uygulanır.</p>
   <section class="card ecard"><h3 class="eh3">Konu ve ünite</h3><div class="two-col"><div><label for="ee-konu">Konu</label><input type="text" id="ee-konu" data-ee="konu" value="${esc(x.konu||'')}"></div><div><label for="ee-uni">Ünite no</label><input type="number" min="1" max="20" id="ee-uni" data-ee="unite" value="${esc(x.unite||'')}" style="max-width:140px"></div></div></section>
@@ -2851,9 +2865,11 @@ function haftaProg(){
 /* ================= PEKİŞTİRME ================= */
 const PKAR=[1,3,7,14,30,60];
 function PK(e,b){if(b.pk)return b.pk;const ok=(b.rv||[]).filter(x=>x==='ok').length,nx=(e.tekrar||[]).find(r=>!r.d);b.pk={lvl:Math.min(5,ok),next:nx?nx.t:addDays(e.tarih,30),log:(b.rvy||[]).map(z=>({t:z.t,r:z.r==='ok'?'iyi':'zor',o:z.y?[['Hatırladığım',z.y]]:[]}))};return b.pk}
-const cardDue=(e,b)=>!b.alt&&PK(e,b).next<=TODAY;
-const PKR={zor:'Hatırlamadım',biraz:'Kısmen',iyi:'Hatırladım'};
-function pkSonra(p,r){const l=r==='iyi'?Math.min(5,p.lvl+1):r==='zor'?Math.max(0,p.lvl-1):p.lvl;const g=r==='zor'?1:r==='biraz'?Math.max(2,Math.round(PKAR[l]/2)):PKAR[l];return {lvl:l,next:addDays(TODAY,g),g}}
+const cardDue=(e,b)=>!b.alt&&PK(e,b).lvl<3&&PK(e,b).next<=TODAY;
+const PKR={zor:'Hatırlamadım',biraz:'Hatırlamadım',iyi:'Hatırladım'};
+function pkSonra(p,r){if(r!=='iyi')return {lvl:Math.min(2,p.lvl||0),next:addDays(TODAY,1),g:1};const l=Math.min(3,(p.lvl||0)+1);if(l>=3)return {lvl:3,next:'9999-12-31',g:0};const g=l===1?7:30;return {lvl:l,next:addDays(TODAY,g),g}}
+const pkTarih=(d,m)=>d>='9000'?'yok, üç hatırlama tamamlandı':trDate(d,{day:'numeric',month:m||'long'});
+const pkNe=s2=>s2.g===0?'tamamlandı':s2.g<=1?'yarın':s2.g===7?'1 hafta sonra':s2.g===30?'1 ay sonra':s2.g+' gün sonra';
 const DERIN={ktablo:[['neden','Örnek olmayan neden örnek değil? Hangi ortak özellik eksik?'],['ortak','Ortak özellikler: bu kavramın HER örneğinde olanlar'],['ornek2','İkinci bir örnek (ilkine çok benzemesin)'],['degisken','Değişken özellikler: yalnızca bazı örneklerde olanlar'],['ust','Hangi büyük kavramın parçası? (üst kavram)'],['karis','En çok neyle karıştırırsın? Farkı ne?']],
  kcumle:[['yeni','Kuralı yeni bir durumda kullan: ne değişirse ne olur?'],['kavramlar','Kuraldaki kavramlar neler?'],['gecmez','Bu kural nerede işlemez?']],
  adim:[['nezaman','Bu işlemi hangi durumda kullanırsın, hangisinde kullanmazsın?'],['hata','Bu işlemde en çok nerede hata yapılır?']],
@@ -2862,8 +2878,8 @@ const DERIN={ktablo:[['neden','Örnek olmayan neden örnek değil? Hangi ortak �
  iddia:[['karsi','Karşı görüş: buna karşı ne söylenebilir?'],['kim','Bu iddiayı kim söylüyordu? Kaynak güvenilir mi?'],['sayilti','Söyleyen kişi, söylemeden neyi doğru sayıyor?'],['karsikanit','Kendi kararına karşı en güçlü kanıt ne olurdu?']],
  sorun:[['gosterim','Sorunu nasıl gösterirsin? (şekil, tablo, liste…)'],['verilen','Sorunda neler biliniyordu?'],['kontrol','Sonucunu nasıl kontrol edersin?'],['secim','Hangi yolu seçtin, neden?'],['kosul','Sorunun koşulları ve varsayımların neler?']]};
 const derinEksik=b=>{const t=T(b.tek),u=b.urun||{};if(!t)return[];return(DERIN[t.tool]||[]).filter(([f])=>!String(u[f]||'').trim())};
-function pkBar(p){return `<span class="pkbar" title="Hatırlama düzeyi ${p.lvl}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=p.lvl?'on':''}"></i>`).join('')}</span>`}
-function pkDurum(e,b){const p=PK(e,b),n=derinEksik(b).length;return `${pkBar(p)} <span class="note">${p.next<=TODAY?'<b class="zorc">hatırlama zamanı</b>':'sonraki: '+trDate(p.next,{day:'numeric',month:'long'})}${n?` · derinleştirilecek ${n} alan`:''}</span>`}
+function pkBar(p){return `<span class="pkbar" title="Hatırlama ${Math.min(3,p.lvl)}/3">${[1,2,3].map(i=>`<i class="${i<=p.lvl?'on':''}"></i>`).join('')}</span>`}
+function pkDurum(e,b){const p=PK(e,b),n=derinEksik(b).length;return `${pkBar(p)} <span class="note">${p.next<=TODAY?'<b class="zorc">hatırlama zamanı</b>':'sonraki: '+pkTarih(p.next)}${n?` · derinleştirilecek ${n} alan`:''}</span>`}
 function pkLog(e,b){const L=PK(e,b).log||[];return L.length?L.slice().reverse().map(z=>`<div class="pklog"><b>${trDate(z.t,{day:'numeric',month:'long'})} · ${PKR[z.r]||''}${z.hol?` · Hedef: ${{evet:'Ulaştım',yakin:'Yaklaştım',hayir:'Henüz değil'}[z.hol]}`:''}</b>${(z.o||[]).map(([l,v])=>`<div class="ud"><span>${esc(l)}</span><p>${esc(v)}</p></div>`).join('')}</div>`).join(''):'<span class="note">Henüz hatırlama çalışması yapmadın.</span>'}
 /* 1. Gözden geçir seçenekleri */
 function bakSec(b){const t=T(b.tek),u=b.urun||{},o=[['bilgi','Bilgiyi oku',`<p style="margin:0">${esc(b.text)}</p>`]];
@@ -2970,7 +2986,7 @@ function tekrar(){
  const r=S.rev;
  if(r.dsor)return dqView(r);
  if(r.bitti){const oz=r.ozet||[],say=k=>oz.filter(z=>z[1]===k).length;
-  return gorev({bar:pkNok(r),govde:tamamHtml('Hatırlama bitti',[[`${oz.length} içeriği hatırlamaya çalıştın.`,'✓',''],...(say('iyi')?[[`${say('iyi')} içeriği hatırladın; daha geç gelecekler.`,'✓','']]:[]),...(say('biraz')+say('zor')?[[`${say('biraz')+say('zor')} içerik yakında yeniden gelecek.`,'…','wait']]:[])])+`<div class="pksum">${oz.map(([ad,rr,nx,lv])=>`<div><b>${esc(ad)}</b><span>${PKR[rr]}</span>${pkBar({lvl:lv})}<span class="note">sonraki: ${trDate(nx,{day:'numeric',month:'long'})}</span></div>`).join('')}</div>`,ana:'<button class="btn" data-rvback>Günlüğe dön</button>'})}
+  return gorev({bar:pkNok(r),govde:tamamHtml('Hatırlama bitti',[[`${oz.length} içeriği hatırlamaya çalıştın.`,'✓',''],...(say('iyi')?[[`${say('iyi')} içeriği hatırladın; daha geç gelecekler.`,'✓','']]:[]),...(say('biraz')+say('zor')?[[`${say('biraz')+say('zor')} içerik yakında yeniden gelecek.`,'…','wait']]:[])])+`<div class="pksum">${oz.map(([ad,rr,nx,lv])=>`<div><b>${esc(ad)}</b><span>${PKR[rr]}</span>${pkBar({lvl:lv})}<span class="note">sonraki: ${pkTarih(nx)}</span></div>`).join('')}</div>`,ana:'<button class="btn" data-rvback>Günlüğe dön</button>'})}
  const [eid,bix]=r.list[r.i],e=S.entries.find(z=>z.id===eid),b=e.bilgiler[bix],t=T(b.tek),p=PK(e,b);
  if(r.adim==null){r.adim=0;r.bak={};r.y={}}
  const gf=Math.round((parse(TODAY)-parse(e.tarih))/864e5),once=gf<=0?'bugün':gf===1?'dün':gf+' gün önce';
@@ -2985,14 +3001,14 @@ function tekrar(){
   <textarea class="pkyaz" data-py="hat" rows="3" placeholder="İstersen buraya yaz (isteğe bağlı)" aria-label="Cevabım">${esc(r.y.hat||'')}</textarea>`;
   geri=`<span class="pkgb">${r.i>0?'<button class="btn ghost" data-pkgit="-1" aria-label="Önceki kart">‹</button>':''}<button class="btn ghost" data-rvback>Şimdilik bırak</button></span>`;ana=(r.dn||{})[r.i]?`<button class="btn" data-pkgit="1">${r.i<r.list.length-1?'Sonraki ›':'Bitir ›'}</button>`:'<button class="btn" data-padim="1">Cevabı göster ›</button>'}
  else{baslik='Kendi yazdığınla karşılaştır';
-  const O=bakSec(b).filter(([k])=>k!=='bilgi'),ss=['iyi','biraz','zor'].map(k=>[k,pkSonra(p,k)]);
+  const O=bakSec(b).filter(([k])=>k!=='bilgi'),ss=['iyi','zor'].map(k=>[k,pkSonra(p,k)]);
   const hx=(e.dersler||[]).find(z=>z.ders===b.ders)?.hedef,hc=hTam(hx)?hCumle(hx):'',HO={evet:'Ulaştım',yakin:'Yaklaştım',hayir:'Henüz değil'};
   if(!r.akt)r.akt=pkAkt(b);
   govde=`<div class="pkq"><div class="dkmeta">Soru · ${meta}</div><p class="pkqt">${pkSoru(b)}</p>${(r.y.hat||'').trim()?`<p class="pkcv2">Senin cevabın: <i>“${esc(r.y.hat.trim())}”</i></p>`:'<p class="pkcv2">Cevabını aklından söyledin.</p>'}</div>
   <div class="dkbilgi pkkart pkhalka" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}"><div class="dkmeta">Senin içeriğin${b.tur?` · <b style="color:${TURRENK[b.tur]}">${TURTAKMA[b.tur]}</b>`:''}</div><p class="dktx">${esc(b.text)}</p>${ayrHtml(e,bix)}${t?`<p class="dktek">Tekniğin: <b>${esc(t.k)}</b></p>`:''}</div>
   <p class="pkkb">Ne kadar hatırladın?</p>
-  <div class="pkkar">${ss.map(([k,s2])=>`<button class="pkk ${k}" data-pk="${k}"><b>${PKR[k]}</b><span>${k==='zor'||s2.g<=1?'yarın':`${s2.g} gün sonra`}</span></button>`).join('')}</div>
-  <p class="pkneden"><b>Neden?</b> Bir içeriği unutmaya başladığın anda hatırlamaya çalışmak onu daha kalıcı yapar. İyi bildiğin içerikler daha seyrek gelir.</p>
+  <div class="pkkar">${ss.map(([k,s2])=>`<button class="pkk ${k}" data-pk="${k}"><b>${PKR[k]}</b><span>${pkNe(s2)}</span></button>`).join('')}</div>
+  <p class="pkneden"><b>Neden?</b> Bir içeriği unutmaya başladığın anda hatırlamaya çalışmak onu daha kalıcı yapar. İçerik 1 gün, 1 hafta ve 1 ay sonra karşına gelir.</p>
   ${O.length?`<details class="pkcal"><summary>O gün içerikle yaptığın çalışma</summary>${O.map(([k,l,h])=>`<div class="pkbak"><h3>${esc(l)}</h3>${h}</div>`).join('')}</details>`:''}
   ${hc?`<details class="pkcal"><summary>Bu dersteki hedefin</summary><p><b>${esc(hc)}</b></p><div class="chips">${Object.entries(HO).map(([k,l])=>`<button class="chip ${r.y.hol===k?'on':''}" data-phol="${k}" aria-pressed="${r.y.hol===k}">${l}</button>`).join('')}</div></details>`:''}
   <details class="pkcal"><summary>Bir alıştırma daha yap <span class="note">(isteğe bağlı)</span></summary>${pkAktView(b)}</details>`;
@@ -3299,7 +3315,7 @@ function ozetVeri(){const a=addDays(haftaBasi(TODAY),7*(S.rp.hk||0)),b=addDays(a
  const P=S.entries.flatMap(e=>e.bilgiler.flatMap(bb=>(bb.pk?.log||[]).filter(z=>z.t>=a&&z.t<=b).map(z=>({b:bb,z}))));
  const odak=Object.entries(S.pomo?.done||{}).filter(([t])=>t>=a&&t<=b).reduce((x,[,n])=>x+n,0);return {a,b,E,G,P,odak}}
 function ozetIc(V,pr){const zor=V.P.filter(p=>p.z.r==='zor'),iyi=V.P.filter(p=>p.z.r==='iyi'),nk=V.E.reduce((x,e)=>x+e.bilgiler.length,0);
- const row=x=>{const p=PK(x.e,x.b),dn=derinEksik(x.b).length;return `<tr><td><b>${esc(x.b.ad||adOner(x.b.text))}</b>${x.konu?`<br><small>${esc(x.konu)}</small>`:''}</td><td>${turIki(x.b.tur)}</td><td>${esc(T(x.b.tek)?.k||'')}</td><td>${pr?`${p.lvl}/5`:pkBar(p)} <small>sıradaki: ${trDate(p.next,{day:'numeric',month:'short'})}</small></td><td>${dn?dn+' alan':'—'}</td></tr>`};
+ const row=x=>{const p=PK(x.e,x.b),dn=derinEksik(x.b).length;return `<tr><td><b>${esc(x.b.ad||adOner(x.b.text))}</b>${x.konu?`<br><small>${esc(x.konu)}</small>`:''}</td><td>${turIki(x.b.tur)}</td><td>${esc(T(x.b.tek)?.k||'')}</td><td>${pr?`${Math.min(3,p.lvl)}/3`:pkBar(p)} <small>sıradaki: ${pkTarih(p.next,'short')}</small></td><td>${dn?dn+' alan':'—'}</td></tr>`};
  return `<div class="${pr?'tiles':'rtiles'}">${[[new Set(V.E.map(e=>e.tarih)).size,'gün yazdın'],[nk,'içerik'],[V.P.length,'hatırlama'],[V.odak,'odak turu']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
  ${V.G.size?[...V.G].map(([dr,L])=>`<h3>${esc(dr)} <small class="note">· ${L.length} kart</small></h3><div class="rtw"><table class="${pr?'':'rtab'}"><thead><tr><th>İçerik</th><th>Tür</th><th>Yol</th><th>Ne kadar oturdu?</th><th>Derinleştirilecek</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`).join(''):'<p>Bu hafta içerik yazılmamış.</p>'}
  <h3>Hatırlamalar</h3><p style="margin:4px 0">${V.P.length?`${iyi.length} kez iyi oturdu, ${V.P.length-iyi.length-zor.length} kez biraz oturdu, ${zor.length} kez zorlandım.`:'Bu hafta hatırlama çalışması yapılmamış.'}</p>${zor.length?`<p style="margin:4px 0"><b>Zorlandığım içerikler:</b> ${[...new Set(zor.map(p=>p.b.ad||adOner(p.b.text)))].map(esc).join(', ')}</p>`:''}
@@ -3464,7 +3480,7 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
  <section class="card"><h3>Bu cihazda neler saklanıyor?</h3><table class="gzt"><tbody>${say.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
   <p class="note">Ad ve okul isteğe bağlıdır; yalnızca raporlarının başında görünür.</p></section>
  <section class="card"><h3>Uygulama nasıl çalışır?</h3>
-  <ol class="gzo"><li><b>Yazarsın.</b> O gün okulda öğrendiklerini kendi cümlelerinle yazarsın.</li><li><b>Ayırt edersin.</b> Yazdıklarını içeriklere böler, her içeriğin türünü (sözel bilgi, kavram, kural…) bulursun.</li><li><b>Çalışırsın.</b> Türe uygun bir yöntem seçip uygularsın.</li><li><b>Hatırlarsın.</b> Uygulama, içeriğin ne kadar oturduğuna göre ne zaman yeniden karşına geleceğini hesaplar.</li></ol>
+  <ol class="gzo"><li><b>Yazarsın.</b> O gün okulda öğrendiklerini kendi cümlelerinle yazarsın.</li><li><b>Ayırt edersin.</b> Yazdıklarını içeriklere böler, her içeriğin türünü (sözel bilgi, kavram, kural…) bulursun.</li><li><b>Çalışırsın.</b> Türe uygun bir yöntem seçip uygularsın.</li><li><b>Hatırlarsın.</b> Uygulama içeriği 1 gün, 1 hafta ve 1 ay sonra yeniden karşına getirir; hatırlamadığın içerik ertesi gün yeniden gelir.</li></ol>
   <p>Türler, yöntemler ve öneriler <b>İçerik Türlerine Dayalı Öğretim</b> kitabındaki bilgilere dayanır; metinler 7. sınıf için yeniden yazılmıştır.</p></section>
  <section class="card"><h3>Yapay zeka kullanılır mı?</h3>
   <p class="gzdur acik"><b>Hayır.</b> Uygulama yapay zeka kullanmaz ve yazdıklarını hiçbir yere göndermez.</p>
@@ -3550,6 +3566,9 @@ const gunAra=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 function kopyaHtml(){if(KOPYA===null)return '<p class="note" style="margin-top:14px">Bu tarayıcı otomatik günlük kopya tutmayı desteklemiyor. Yedeğini düzenli indir.</p>';
  return `<h3 style="margin-top:20px">Otomatik günlük kopyalar</h3><p class="note" style="margin:0 0 8px">Uygulama her gün ilk açıldığında kayıtlarının bir kopyasını bu tarayıcıda saklar; son ${KOPYA_GUN} günün kopyası durur. Yanlışlıkla bir şey silersen önceki bir güne dönebilirsin. Tarayıcı verisi silinirse bu kopyalar da silinir; asıl korumayı indirdiğin yedek sağlar.</p>
  ${KOPYA.length?`<ul class="kopl">${KOPYA.map(k=>`<li><span><b>${trDate(k.tarih,{day:'numeric',month:'long',weekday:'short'})}</b>${k.tarih===TODAY?' <span class="note">(bugün sabah)</span>':''}<br><span class="note">${k.kayit} kayıt · ${k.kart} içerik</span></span><button class="btn ghost sm" data-kopya="${k.tarih}">Bu güne dön</button></li>`).join('')}</ul>`:'<p class="note">Henüz kopya yok.</p>'}`}
+function yedekIlk(){const n=S.entries.filter(e=>!e.ornek).length;if(n<5||S.sonYedek||S.yedekIlk)return '';
+ return `<section class="hk yilk" role="status"><h3>Kayıtların yalnızca bu cihazda</h3><p>${n} kayıt yazdın. Telefonun değişir ya da tarayıcının verisi silinirse bu kayıtlar kaybolur. Bir kopyasını indir ve güvenli bir yere kaydet.</p>${DL?'<button class="btn hkb" data-yedek data-yilk>Kopyamı indir</button>':'<button class="btn hkb" data-tab="ayarlar" data-ygit data-yilk>Kopyamı al</button>'}<button class="hkz" data-yilk>Sonra</button></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-yilk]');if(b){S.yedekIlk=1;save();if(!b.hasAttribute('data-yedek')&&!b.hasAttribute('data-tab'))setTimeout(()=>{try{render()}catch(_){}},0)}},true);
 function yedekHat(){const own=S.entries.filter(e=>!e.ornek);if(!own.length||S.yhat===TODAY)return '';
  const ilk=own.map(e=>e.tarih).sort()[0],ref=S.sonYedek&&S.sonYedek>ilk?S.sonYedek:ilk,g=gunAra(ref,TODAY);if(g<7)return '';
  return `<div class="yhat" role="status"><span class="yhi" aria-hidden="true">⤓</span><p>${S.sonYedek?`Son yedeğinden <b>${g} gün</b> geçti.`:'Henüz hiç yedek almadın.'} Kayıtların yalnızca bu cihazda; yedeğini indir ve güvenli bir yere kaydet.</p><div class="row">${DL?'<button class="btn sm" data-yedek>Yedeğimi indir</button>':'<button class="btn sm" data-tab="ayarlar" data-ygit>Yedek al</button>'}<button class="btn link" data-yhat>Yarın hatırlat</button></div></div>`}
@@ -4133,7 +4152,7 @@ if(window.claude?.use){window.claude.use('downloads').then(x=>{DL=x||tarayiciDL;
 
 const WIZ=[['Okulda gördüklerini yaz','Gün sonunda “Bugün ne öğrendim?” bölümünde o günün derslerini seç ve aklında kalanları kendi cümlelerinle yaz. Her maddeye öğrendiğin tek bir içeriği yaz ve kaydet; her madde bir içerik olur. 3–5 dakika yeter.','Bugün ne öğrendim?'],
  ['Ne öğrendiğini ayırt et','Her kart için kendine sor: Bu bir sözel bilgi mi, kavram mı, kural mı, yoksa başka bir tür mü? Kaydettikten sonra türünü seç; hemen ya da sonra. Türü bekleyen içeriklar Bugün ekranında ve günlüğün takviminde turuncu noktayla görünür. Emin değilsen “Emin değilim” de. Bir yöntemle çalışmak isteğe bağlı.','Bugün ne öğrendim? › Türünü seç'],
- ['Kaydet, zamanı gelince hatırla','İçeriklerin günlüğüne girer. Zamanı gelenleri kısa etkinliklerle hatırla; iyi oturan içerik daha seyrek gelir. Haftalık plan, odak zamanlayıcısı ve raporlar “Araçlarım” bölümünde seni bekliyor.','Öğrenme günlüğüm']];
+ ['Kaydet, zamanı gelince hatırla','İçeriklerin günlüğüne girer. Zamanı gelenleri kısa etkinliklerle hatırla; içerik 1 gün, 1 hafta ve 1 ay sonra gelir. Haftalık plan, odak zamanlayıcısı ve raporlar “Araçlarım” bölümünde seni bekliyor.','Öğrenme günlüğüm']];
 const WIZRES={'Bugün':'☀','Ayarlar':'⚙','Bugün ne öğrendim? › 1. Bugün':'1','Bugün ne öğrendim? › 2. Yaz':'✎','Bugün ne öğrendim? › Türünü seç':'?','Bugün ne öğrendim? › 3. Türünü seç':'?','3. Türünü seç':'★','Öğrenme günlüğüm':'▤','Öğrenme günlüğüm › Hatırlama zamanı gelenler':'↻'};
 function wizard(){const n=WIZ.length+2,i=Math.max(0,Math.min(n-1,S.wiz||0));
  let ic;
@@ -4158,7 +4177,7 @@ const YP={
  tur:()=>['Hangi tür?','<p>Kendine şunu sor: <b>Bu içerikle ne yapmam gerekiyor?</b></p>'+Object.keys(TURAD).map(id=>`<div class="yptur" style="--tc:${TURRENK[id]}"><b>${turIki(id)}</b><span>${TFB[id]||''}</span></div>`).join('')+'<p class="note">Emin değilsen “Emin değilim”i seç; ilk hatırlamada yeniden sorulur. Türleri ayrıntılı öğrenmek için <b>Daha fazla › Türleri öğren</b>.</p>'],
  yontem:()=>['Yöntem nedir?','<p>Yol, içeriği kalıcı yapmak için onunla yaptığın kısa bir çalışmadır: tablo doldurmak, kendi örneğini bulmak, bir kuralı uygulamak gibi.</p><ul><li>Önce <b>“Bunu nasıl öğrenirsin?”</b> sorusunu yanıtla: seçtiğin yola uygun teknik en üste gelir ve işaretlenir.</li><li>Her yöntemde <b>ne zaman seçileceği</b>, sonunda elinde ne olacağı ve yaklaşık süresi yazıyor. Adımlarını görmek için “Adımları gör”e dokun.</li><li>Emin değilsen <b>Önerilen</b> yöntemle başla; türüne en uygun olandır.</li><li>Bu adım isteğe bağlı. <b>Şimdi değil</b> dersen içeriğin yine günlüğünde durur; sonra açıp çalışabilirsin.</li><li>Bir içerikle çalışman yaklaşık 3–5 dakika sürer.</li></ul>'],
  calis:()=>{const t=dkCalis()&&T((dkcCard()||{}).tek);return ['İçerikle çalışırken',`${t?`<p><b>${t.k}:</b> ${t.d}</p><ol>${t.a.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">Kitaptaki adı: ${t.ad}</p>`:''}<ul><li>Alanları <b>kendi cümlelerinle</b> doldur. Dolan alan yeşil ✓ alır.</li><li>Bir alanda takılırsan yanındaki <b>Takıldım</b>’a dokun: hatırlatma, açıklama, örnek ve örnek soru çıkar.</li><li><b>Tamamla</b> dersen çalışman kaydedilir; boş alan kalırsa sana söyler.</li><li>Yarıda bırakırsan yazdıkların kaybolmaz; günlükte içeriği açıp devam edersin.</li></ul>`]},
- pek:()=>['Hatırlama nasıl işler?','<ol><li><b>Hatırla:</b> soruyu oku, yazdığına bakmadan cevabını aklından söyle ya da yaz.</li><li><b>Cevabı göster:</b> kendi yazdığın açılır; cevabınla karşılaştır.</li><li><b>Karar ver:</b> Hatırladım, Kısmen ya da Hatırlamadım. Hatırladıkça içerik daha seyrek gelir.</li></ol><p class="note">Bakmadan hatırlamaya çalışmak, içeriği yeniden okumaktan çok daha kalıcıdır. Hatırlayamasan bile denemek işe yarar.'],
+ pek:()=>['Hatırlama nasıl işler?','<ol><li><b>Hatırla:</b> soruyu oku, yazdığına bakmadan cevabını aklından söyle ya da yaz.</li><li><b>Cevabı göster:</b> kendi yazdığın açılır; cevabınla karşılaştır.</li><li><b>Karar ver:</b> Hatırladım ya da Hatırlamadım. Hatırladığın içerik bir sonraki aralıkta (1 hafta, sonra 1 ay) gelir; hatırlamadığın içerik ertesi gün yeniden gelir.</li></ol><p class="note">Bakmadan hatırlamaya çalışmak, içeriği yeniden okumaktan çok daha kalıcıdır. Hatırlayamasan bile denemek işe yarar.'],
  deg:()=>['Öz değerlendirme','<ul><li>Puan yok; yalnızca sen görürsün.</li><li>Kendini genel olarak, bir haftayı, bir dersi, bir sınavı ya da bir projeyi değerlendirebilirsin.</li><li>Soruların hepsini yanıtlamak zorunda değilsin; en az birini yanıtla.</li><li>Kaydettiklerin bu sayfanın altındaki “Değerlendirmelerim” listesinde durur.</li></ul><p class="book">Sorular kitabın Eleştirel düşünme bölümündeki akıl yürütme öğelerinden (amaç, kanıt, sayıltı, bakış açısı, sonuç) ve düşünme ölçütlerinden uyarlandı (s. 216, 225–227).</p>'],
  duz:()=>['Düzenlerken','<ul><li>“Kaydet” değişikliklerini saklar; “Vazgeç” içeriği düzenlemeye başlamadan önceki haline döndürür.</li><li>Türü, nasıl öğrendiğini ya da cevaplarını “Değiştir ›” ile değiştirirsin. O ana kadar yaptığın değişiklikler kaydedilir.</li><li>Konu, hedef ve dersin adımları o dersin bütün içerikleri için ortaktır; onları “Aç ›” ile düzenlersin.</li><li>Türü ya da yöntemi değiştirirsen o yöntemdeki eski cevapların silinir; yeni yöntemi baştan uygularsın.</li><li>Hatırlama geçmişin ve sıradaki hatırlama tarihin korunur.</li></ul>'],
  odak:()=>['Odak zamanlayıcısı','<ol><li>Ne yapacağına karar ver: ör. “Bugünün içeriklerini yazacağım.”</li><li>Zamanlayıcıyı başlat; süre bitene kadar yalnızca o işi yap.</li><li>Süre bitince 5 dakika mola ver: kalk, su iç, ekrana bakma.</li><li>Aklına başka bir iş gelirse bir kağıda not et, sonra işine dön.</li></ol><p class="note">Zamanlayıcı sen başka bölümlerde çalışırken de sayar. Kitap, dikkati odaklamayı ve zamanı etkili kullanmayı güdülenme stratejileri arasında sayar (Bilişsel strateji bölümü).</p>']
@@ -4170,7 +4189,7 @@ const ypEl=document.createElement('div');document.body.appendChild(ypEl);const t
 ypEl.addEventListener('click',e=>{if(e.target.matches('[data-ypbg]')){S.yp=null;render()}});document.addEventListener('click',e=>{if(e.target.matches('.yukov')){S.yukac=0;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.yp){S.yp=null;render()}else if(e.key==='Escape'&&S.kac){S.kac=null;render()}});
 
-function render(){
+function render(){kyolYukle();
  if(S.edDon&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){edBackS();S.toast='✓ İçeriğin güncellendi.';window.scrollTo(0,0)}
  gorUygula();document.body.className=document.body.className.replace(/\bt-\S+/g,'').trim()+' t-'+S.tab;renderTabs();
  if(S.basit&&['strateji','araclar','rapor'].includes(S.tab))S.tab='gunluk';if(S.tab==='bugun')S.tab='gunluk';
@@ -4246,7 +4265,7 @@ document.addEventListener('click',e=>{
  else if(ds.gdue!=null){S.gdue=ds.gdue==='1'?1:0;S.kaydedildi=null;S.gok=''}
  else if('trdue' in ds){if('tumu' in ds)S.cders='';const L=[];S.entries.filter(e=>pfOk(ePer(e))).forEach(e=>e.bilgiler.forEach((b,i)=>{if((!S.cders||b.ders===S.cders)&&cardDue(e,b))L.push([e.id,i,PK(e,b).next])}));L.sort((a,b)=>a[2].localeCompare(b[2]));if(L.length){S.rev={ders:'Hatırlama',konu:'',list:L.slice(0,5).map(x=>[x[0],x[1]]),i:0,all:1};S.tab='gunluk';top()}}
  else if(ds.trone){const [eid,bi]=ds.trone.split('|'),e=S.entries.find(z=>z.id===eid);if(e){const b=e.bilgiler[+bi];S.tab='gunluk';S.rev={ders:b.ders,konu:b.ad||adOner(b.text),list:[[eid,+bi]],i:0,all:1};S.kaydedildi=null;top()}}
- else if(ds.edit){const [eid,bi]=ds.edit.split('|'),e=S.entries.find(z=>z.id===eid);if(e){S.edit={eid,bi:+bi};S.editBak=JSON.stringify(e);S.edders=0;{const b=e.bilgiler[+bi];if(b&&b.bitti==null)b.bitti=!!b.tek}S.editSil=0;S.tab='gunluk';S.rev=null;S.kaydedildi=null;S.gok='';top()}}
+ else if(ds.edit){const [eid,bi]=ds.edit.split('|'),e=S.entries.find(z=>z.id===eid);if(e){(S.edAdim=0,S.edit={eid,bi:+bi});S.editBak=JSON.stringify(e);S.edders=0;{const b=e.bilgiler[+bi];if(b&&b.bitti==null)b.bitti=!!b.tek}S.editSil=0;S.tab='gunluk';S.rev=null;S.kaydedildi=null;S.gok='';top()}}
  else if(ds.edgit){const e=editEntry(),k=editCard();if(e&&k){const bi=S.edit.bi,key=e.id+'|'+bi;if(!k.ad?.trim())k.ad=adOner(k.text);if(S.editBak&&JSON.stringify(e)!==S.editBak)S.toast='✓ Değişikliklerin kaydedildi. '+({tur:'Türünü seçiyorsun.',yon:'Nasıl öğreneceğini seçiyorsun.'}[ds.edgit]||'Cevaplarını düzeltiyorsun.');S.edders=0;S.edDon=key;S.edit=null;S.editBak=null;S.msg='';S.tab='yeni';S.part=2;S.tgun=e.id;S.tses=[key];S.kayitok=null;S.rev=null;S.dkdon=1;
   const L=dkList(),ix=L.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi);
   if(ds.edgit==='tur'){S.tfaz='kart';S.tdk=Math.max(0,ix)}
@@ -4272,6 +4291,7 @@ document.addEventListener('click',e=>{
  else if('yukle' in ds){if(YUKP){const e=YUKP;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted'){YUKP=null;S.yukgiz=1;S.yukac=0}render()}).catch(()=>{})}else S.yukac=1}
  else if('yukac' in ds){if(YUKP&&!S.yukac&&S.tab!=='bugun'){S.tab='bugun';S.yukgiz=0;top()}else{S.yukac=S.tab==='bugun'?(S.yukac?0:1):1;S.yukgiz=0;if(S.tab!=='bugun'){S.tab='bugun';top()}}}
  else if('yukgiz' in ds){S.yukgiz=1;S.yukac=0}
+ else if(ds.edadim!=null){S.edAdim=+ds.edadim;S.editSil=0;top()}
  else if('editend' in ds){const k=editCard();{const e=editEntry();if(k&&!k.ad?.trim())k.ad=adOner(k.text);S.edit=null;S.edders=0;S.editSil=0;if(ds.kacgo){S.kac=ds.kacgo;S.kacSil=null}S.editBak=null;S.gok='✓ Kaydın güncellendi.';if(e&&e.tarih!==TODAY)S.gg=1;if(e){S.gday=e.tarih;S.cal=e.tarih.slice(0,7)}top()}}
  else if('editcancel' in ds){const e=editEntry();if(e&&S.editBak){const i=S.entries.indexOf(e);S.entries[i]=JSON.parse(S.editBak)}S.edit=null;S.editBak=null;S.edders=0;S.editSil=0;S.gok='Değişiklikler geri alındı.';top()}
  else if('editdelx' in ds){S.editSil=0}
@@ -4383,6 +4403,11 @@ document.addEventListener('click',e=>{
  else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=-1;S.yzor=null}
  else if(ds.yzor!=null){S.yzor=+ds.yzor;S.ydk=Math.max(0,+ds.yzor)}
  else if(ds.ysec!=null){S.ydk=+ds.ysec;setTimeout(()=>{const o=document.querySelector('.ykoku');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'})},60)}
+ else if(ds.kyolac!=null){S.kyolAc=ds.kyolac==='1';S.kymsg=''}
+ else if(ds.kyolkay){const ad=($('#ky-ad')?.value||'').trim(),A=($('#ky-adim')?.value||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+  if(!ad||!A.length){S.kymsg=!ad?'Yoluna bir ad ver.':'En az bir adım yaz.';render();return}
+  const y={id:'ky'+Date.now().toString(36),tur:ds.kyolkay,k:ad,a:A};(S.kyol=S.kyol||[]).push(y);kyolYukle();S.kyolAc=0;S.kymsg='';
+  const Y=[...yontemFor(ds.kyolkay),...yontemDiger(ds.kyolkay)];S.ydk=Math.max(0,Y.findIndex(t=>t.id===y.id));if(S.ydk>=yontemFor(ds.kyolkay).length)S.ymore=1}
  else if('ymore' in ds){S.ymore=ds.ymore!=='0';if(!S.ymore&&S.ydk>=3)S.ydk=-1}
  else if(ds.tgeri){const [eid,bi]=ds.tgeri.split('|');S.tfaz='kart';S.tanim='in-l';S.tdk=Math.max(0,dkList().findIndex(([e2,,b2])=>e2.id===eid&&b2===+bi));top()}
  else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}if(ds.tfaz==='yontem'&&S.tfaz==='kart'){S.ydk=-1;S.yzor=null;S.ykart=0}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
@@ -4443,9 +4468,9 @@ document.addEventListener('click',e=>{
   if(a.k==='devinsel'&&y.dbas)bb.urun.dbas=+y.dbas;
   {const L=derinEksik(bb).filter(([f])=>!(a.k==='kuraltam'&&f==='yeni'));if((y.drn||'').trim()&&L.length){bb.urun[L[0][0]]=y.drn.trim();p.log[p.log.length-1].o.push(['İçeriğe eklendi: '+L[0][1],y.drn.trim()])}
    if(a.k==='kuraltam'&&(y.yeni||'').trim()&&!String(bb.urun.yeni||'').trim())bb.urun.yeni=y.yeni.trim();
-   if(derinEksik(bb).length&&p.lvl>4)p.lvl=4}
+   }
   (r.ozet=r.ozet||[]).push([bb.ad||adOner(bb.text),ds.pk,p.next,p.lvl]);
-  if(!r.dqd&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu içerik yarın yine gelecek.':`Bu içerik ${s2.g||1} gün sonra yine gelecek.`};r.dqtxt=''}}
+  if(!r.dqd&&DQK[bb.tur]){const q=dqSec(bb);if(q){r.dqd=1;r.dsor={eid,bi,q,ne:ds.pk==='zor'?'Bu içerik yarın yine gelecek.':s2.g===0?'Bu içeriğin üç hatırlaması tamamlandı.':`Bu içerik ${pkNe(s2)} yine gelecek.`};r.dqtxt=''}}
   (r.dn=r.dn||{})[r.i]=ds.pk;{const n=r.list.length,nx=[...Array(n).keys()].map(k=>(r.i+1+k)%n).find(k=>!r.dn[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim='in-r'}}top()}
  else if(ds.dqok||ds.dqgec){dqKapat(!!ds.dqok);top()}
  else if(ds.aynaok){S.ayna={...(S.ayna||{}),kapandi:ds.aynaok};dkLog('ayna',{s:'tamam'});save();render()}
