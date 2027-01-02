@@ -1409,6 +1409,11 @@ html,body{overflow-x:clip}
 
 /* Yer bandı: her ekranda öğrencinin nerede olduğu */
 #ustbar{min-width:0;max-width:100%}
+main>.in{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+main .kar,main .hm2,main .dk,main .dkovi,main .gv,main .gvlist{max-width:none}
+main .kar{margin-left:0;margin-right:0}
+#view>*{min-width:0}#view>div:has(>.gv),main .gv{width:100%;box-sizing:border-box}
+
 .hkar{text-align:left}.hkust{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#5b6474;margin-bottom:6px}.hkatla{font-size:13.5px}
 .hknok{justify-content:center}.hkil{background:#f3f5fd;border-radius:18px;display:grid;place-items:center;min-height:190px;margin:8px 0 14px;padding:8px}.hksv{width:100%;max-width:300px;height:auto}
 .hkyl{width:100%;max-width:320px;padding:10px}.hkz{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5b6474;margin:0}.hkt{font-size:18px;line-height:1.5;font-weight:600;margin:4px 0 16px}.hkt b{color:#1f2f7a}
@@ -1560,7 +1565,7 @@ body.altvar:after{bottom:calc(env(safe-area-inset-bottom) + 76px)!important;top:
 .gso.on{border-color:#0d7a57;background:#eef6f2;cursor:default;opacity:1}.gso.on .gsr{border-color:#0d7a57;background:radial-gradient(#0d7a57 45%,transparent 50%)}
 
 </style>
-<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v39';</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tumguncel]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.tumGuncelle)window.tumGuncelle();else location.reload()},true);</script><script>window.SURUM='v40';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
